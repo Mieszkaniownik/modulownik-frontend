@@ -1,0 +1,301 @@
+/* ================================================
+   LEADERBOARD PAGE - RETRO ATOMIC AGE STYLE
+   ================================================ */
+
+.leaderboard-page {
+  padding: var(--space-xl) 0;
+}
+
+/* Header */
+.leaderboard-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+/* Podium */
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.podium-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 150px;
+}
+
+.podium-avatar {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 3px solid var(--coffee);
+  border-radius: 50%;
+  margin-bottom: var(--space-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.podium-avatar .medal {
+  font-size: 2.5rem;
+}
+
+.podium-info {
+  margin-bottom: var(--space-md);
+}
+
+.podium-name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--coffee);
+  margin-bottom: var(--space-xs);
+}
+
+.podium-points {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--coffee);
+}
+
+.podium-points .star {
+  color: var(--saffron);
+}
+
+.podium-stand {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: white;
+  border: 3px solid var(--coffee);
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+}
+
+.stand-1 {
+  height: 120px;
+  background: linear-gradient(to bottom, #ffd700, #ffa500);
+}
+
+.stand-2 {
+  height: 90px;
+  background: linear-gradient(to bottom, #c0c0c0, #a0a0a0);
+}
+
+.stand-3 {
+  height: 60px;
+  background: linear-gradient(to bottom, #cd7f32, #a0522d);
+}
+
+/* Rankings Table */
+.rankings-table {
+  background: white;
+  border: 3px solid var(--coffee);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--coffee);
+  color: white;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.table-body {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 2px dashed var(--coffee-light);
+  align-items: center;
+  transition: background var(--transition-fast);
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row:hover {
+  background: var(--floral-white);
+}
+
+.table-row.current-user {
+  background: var(--saffron-light);
+  border: 2px solid var(--saffron);
+}
+
+.col-rank {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--coffee);
+}
+
+.col-rank.rank-gold {
+  color: #ffd700;
+}
+
+.col-rank.rank-silver {
+  color: #c0c0c0;
+}
+
+.col-rank.rank-bronze {
+  color: #cd7f32;
+}
+
+.col-user {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--coffee);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.you-badge {
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-family: var(--font-heading);
+  background: var(--robin-egg-blue);
+  color: white;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.col-points {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--coffee);
+  justify-content: flex-end;
+}
+
+.col-points .star {
+  color: var(--saffron);
+}
+
+/* Your Rank */
+.your-rank {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  background: var(--robin-egg-blue);
+  border: 3px solid var(--coffee);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.your-rank-label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.your-rank-content {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.your-rank-points {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: white;
+}
+
+.your-rank-points .star {
+  color: var(--saffron);
+}
+
+/* States */
+.leaderboard-content .loading-state,
+.leaderboard-content .error-state,
+.leaderboard-content .empty-state {
+  background: white;
+  border: 3px solid var(--coffee);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .podium {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .podium-item {
+    width: 100%;
+    flex-direction: row;
+    gap: var(--space-md);
+    min-width: auto;
+  }
+
+  .podium-avatar {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 0;
+  }
+
+  .podium-avatar .medal {
+    font-size: 2rem;
+  }
+
+  .podium-info {
+    flex: 1;
+    text-align: left;
+    margin-bottom: 0;
+  }
+
+  .podium-stand {
+    width: 50px;
+    height: 50px !important;
+    border-radius: var(--radius-md);
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 60px 1fr 80px;
+  }
+
+  .col-user {
+    font-size: 0.95rem;
+  }
+
+  .col-points {
+    font-size: 0.95rem;
+  }
+}

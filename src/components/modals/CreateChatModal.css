@@ -1,0 +1,226 @@
+.create-chat-modal {
+  max-width: 500px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.create-chat-modal .modal-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Chat Type Toggle */
+.chat-type-toggle {
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(128, 77, 55, 0.1);
+  padding: 0.25rem;
+  border-radius: 10px;
+}
+
+.type-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-coffee);
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.type-btn:hover {
+  background: rgba(128, 77, 55, 0.1);
+}
+
+.type-btn.active {
+  background: var(--color-coffee);
+  color: var(--color-floral);
+}
+
+/* Search */
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-wrapper svg {
+  position: absolute;
+  left: 1rem;
+  color: var(--color-coffee);
+  opacity: 0.5;
+}
+
+.search-wrapper input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  border: 2px solid var(--color-coffee);
+  border-radius: 8px;
+  background: var(--color-floral);
+  font-family: var(--font-body);
+  color: var(--color-coffee);
+}
+
+.search-wrapper input:focus {
+  outline: none;
+  border-color: var(--color-robin-egg);
+}
+
+/* Selected Users */
+.selected-users {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.selected-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+  background: var(--color-robin-egg);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 999px;
+}
+
+.selected-user-chip button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.selected-user-chip button:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Users List */
+.users-list {
+  flex: 1;
+  min-height: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 2px solid rgba(128, 77, 55, 0.2);
+  border-radius: 10px;
+}
+
+.users-loading,
+.users-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--color-coffee);
+  opacity: 0.6;
+}
+
+.users-empty svg {
+  margin-bottom: 0.5rem;
+  opacity: 0.4;
+}
+
+.user-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(128, 77, 55, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.user-item:last-child {
+  border-bottom: none;
+}
+
+.user-item:hover {
+  background: rgba(128, 77, 55, 0.05);
+}
+
+.user-item.selected {
+  background: rgba(67, 198, 195, 0.1);
+}
+
+.user-item .user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-coffee);
+  color: var(--color-floral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.user-item .user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-item .user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-item .user-name {
+  display: block;
+  font-weight: 600;
+  color: var(--color-coffee);
+}
+
+.user-item .user-nickname {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-coffee);
+  opacity: 0.6;
+}
+
+.user-item .user-check {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-coffee);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  color: var(--color-robin-egg);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.user-item.selected .user-check {
+  background: var(--color-robin-egg);
+  border-color: var(--color-robin-egg);
+  color: white;
+}

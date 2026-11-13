@@ -1,0 +1,149 @@
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+
+import { Layout } from "./components/layout";
+import {
+  AlertsPage,
+  ChatPage,
+  DashboardPage,
+  EventDetailPage,
+  EventsPage,
+  FoodSharingPage,
+  GroupsPage,
+  IssuesPage,
+  LeaderboardPage,
+  LoginPage,
+  MarketItemDetailPage,
+  MarketplacePage,
+  ModuleSpacePage,
+  NotificationsPage,
+  PostDetailPage,
+  PostsPage,
+  ProfilePage,
+  RegisterPage,
+  ReviewsPage,
+  ServicesPage,
+  SettingsPage,
+} from "./pages";
+import { useAuthStore } from "./stores";
+import "./styles/atomic.css";
+
+// Protected Route Component
+function ProtectedRoute({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.ReactNode {
+  const { isAuthenticated, isLoading } = useAuthStore();
+
+  if (isLoading) {
+    return (
+      <div className="loading-screen">
+        <div className="atomic-spinner">
+          <div className="nucleus"></div>
+          <div className="electron e1"></div>
+          <div className="electron e2"></div>
+          <div className="electron e3"></div>
+        </div>
+        <p>Powering up...</p>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
+
+// Auth Route - redirects to dashboard if already logged in
+function AuthRoute({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.ReactNode {
+  const { isAuthenticated, isLoading } = useAuthStore();
+
+  if (isLoading) {
+    return (
+      <div className="loading-screen">
+        <div className="atomic-spinner">
+          <div className="nucleus"></div>
+          <div className="electron e1"></div>
+          <div className="electron e2"></div>
+          <div className="electron e3"></div>
+        </div>
+        <p>Powering up...</p>
+      </div>
+    );
+  }
+
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Auth Routes */}
+        <Route
+          path="/login"
+          element={
+            <AuthRoute>
+              <LoginPage />
+            </AuthRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <AuthRoute>
+              <RegisterPage />
+            </AuthRoute>
+          }
+        />
+
+        {/* Protected Routes with Layout */}
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <Layout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<DashboardPage />} />
+          <Route path="posts" element={<PostsPage />} />
+          <Route path="posts/:id" element={<PostDetailPage />} />
+          <Route path="events" element={<EventsPage />} />
+          <Route path="events/:id" element={<EventDetailPage />} />
+          <Route path="marketplace" element={<MarketplacePage />} />
+          <Route path="marketplace/:id" element={<MarketItemDetailPage />} />
+          <Route path="leaderboard" element={<LeaderboardPage />} />
+          <Route path="chat" element={<ChatPage />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="module-space" element={<ModuleSpacePage />} />
+
+          {/* Community Module Routes */}
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="food-sharing" element={<FoodSharingPage />} />
+          <Route path="issues" element={<IssuesPage />} />
+          <Route path="reviews" element={<ReviewsPage />} />
+          <Route path="groups" element={<GroupsPage />} />
+          <Route path="alerts" element={<AlertsPage />} />
+        </Route>
+
+        {/* Catch all - redirect to home */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;

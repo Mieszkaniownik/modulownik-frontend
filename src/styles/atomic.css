@@ -1,0 +1,376 @@
+/* ================================================
+   MODULOWNIK - RETRO ATOMIC AGE DESIGN SYSTEM
+   Color Palette:
+   - Coffee: #804D37
+   - Robin Egg Blue: #43C6C3
+   - Floral White: #F5F4ED
+   - Saffron: #F2C749
+   - Tomato: #F75A33
+   ================================================ */
+
+/* This file provides additional atomic-age styled components */
+
+/* Retro Card Variants */
+.retro-card {
+  background: white;
+  border: 3px solid var(--coffee);
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 6px 0 var(--coffee);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.retro-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--coffee);
+}
+
+.retro-card-teal {
+  border-color: var(--robin-egg-blue);
+  box-shadow: 6px 6px 0 var(--robin-egg-dark);
+}
+
+.retro-card-teal:hover {
+  box-shadow: 9px 9px 0 var(--robin-egg-dark);
+}
+
+.retro-card-saffron {
+  border-color: var(--saffron);
+  box-shadow: 6px 6px 0 var(--saffron-dark);
+}
+
+.retro-card-saffron:hover {
+  box-shadow: 9px 9px 0 var(--saffron-dark);
+}
+
+.retro-card-tomato {
+  border-color: var(--tomato);
+  box-shadow: 6px 6px 0 var(--tomato-dark);
+}
+
+.retro-card-tomato:hover {
+  box-shadow: 9px 9px 0 var(--tomato-dark);
+}
+
+/* Starburst Badge */
+.starburst-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: var(--saffron);
+  color: var(--coffee);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.starburst-badge::before,
+.starburst-badge::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+}
+
+.starburst-badge::before {
+  transform: rotate(30deg);
+}
+
+.starburst-badge::after {
+  transform: rotate(60deg);
+}
+
+.starburst-badge span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Atomic Orbit Decoration */
+.atomic-orbit {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.atomic-orbit .nucleus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: var(--robin-egg-blue);
+  border-radius: 50%;
+  box-shadow: var(--shadow-glow-blue);
+}
+
+.atomic-orbit .orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--robin-egg-blue);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.atomic-orbit .orbit-1 {
+  width: 60px;
+  height: 60px;
+}
+
+.atomic-orbit .orbit-2 {
+  width: 80px;
+  height: 80px;
+  transform: translate(-50%, -50%) rotate(60deg);
+}
+
+.atomic-orbit .orbit-3 {
+  width: 100px;
+  height: 100px;
+  transform: translate(-50%, -50%) rotate(120deg);
+}
+
+/* Retro Input Group */
+.retro-input-group {
+  position: relative;
+  margin-bottom: var(--space-lg);
+}
+
+.retro-input-group label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--coffee);
+  margin-bottom: var(--space-xs);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.retro-input-group input,
+.retro-input-group textarea,
+.retro-input-group select {
+  width: 100%;
+  padding: var(--space-md);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--coffee);
+  background: white;
+  border: 3px solid var(--coffee-light);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.retro-input-group input:focus,
+.retro-input-group textarea:focus,
+.retro-input-group select:focus {
+  outline: none;
+  border-color: var(--robin-egg-blue);
+  box-shadow: 4px 4px 0 var(--robin-egg-dark);
+}
+
+/* Retro Tabs */
+.retro-tabs {
+  display: flex;
+  gap: var(--space-xs);
+  background: var(--floral-white-dark);
+  padding: var(--space-xs);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--coffee-light);
+}
+
+.retro-tab {
+  padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--coffee);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.retro-tab:hover {
+  background: white;
+  border-color: var(--coffee-light);
+}
+
+.retro-tab.active {
+  background: var(--robin-egg-blue);
+  color: white;
+  border-color: var(--robin-egg-dark);
+  box-shadow: 2px 2px 0 var(--robin-egg-dark);
+}
+
+/* Retro Progress Bar */
+.retro-progress {
+  height: 24px;
+  background: var(--floral-white-dark);
+  border: 3px solid var(--coffee);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.retro-progress-bar {
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--robin-egg-blue),
+    var(--robin-egg-blue) 10px,
+    var(--robin-egg-light) 10px,
+    var(--robin-egg-light) 20px
+  );
+  border-radius: inherit;
+  transition: width var(--transition-slow);
+}
+
+.retro-progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  color: var(--coffee);
+}
+
+/* Zigzag Divider */
+.zigzag-divider {
+  height: 20px;
+  background:
+    linear-gradient(135deg, var(--floral-white) 25%, transparent 25%) -10px 0,
+    linear-gradient(225deg, var(--floral-white) 25%, transparent 25%) -10px 0,
+    linear-gradient(315deg, var(--floral-white) 25%, transparent 25%),
+    linear-gradient(45deg, var(--floral-white) 25%, transparent 25%);
+  background-size: 20px 20px;
+  background-color: var(--coffee);
+}
+
+/* Retro Alert */
+.retro-alert {
+  padding: var(--space-md) var(--space-lg);
+  border: 3px solid;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.retro-alert-info {
+  background: rgba(67, 198, 195, 0.1);
+  border-color: var(--robin-egg-blue);
+  color: var(--robin-egg-dark);
+}
+
+.retro-alert-success {
+  background: rgba(46, 204, 113, 0.1);
+  border-color: #27ae60;
+  color: #1e8449;
+}
+
+.retro-alert-warning {
+  background: rgba(242, 199, 73, 0.1);
+  border-color: var(--saffron);
+  color: var(--saffron-dark);
+}
+
+.retro-alert-error {
+  background: rgba(247, 90, 51, 0.1);
+  border-color: var(--tomato);
+  color: var(--tomato-dark);
+}
+
+/* Checkerboard Pattern */
+.checkerboard {
+  background-image:
+    linear-gradient(45deg, var(--coffee-light) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--coffee-light) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--coffee-light) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--coffee-light) 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0px;
+  opacity: 0.1;
+}
+
+/* Tooltip */
+.retro-tooltip {
+  position: relative;
+}
+
+.retro-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--coffee);
+  color: var(--floral-white);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-fast);
+}
+
+.retro-tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+  bottom: calc(100% + 8px);
+}
+
+/* Utility Classes */
+.text-coffee {
+  color: var(--coffee);
+}
+.text-teal {
+  color: var(--robin-egg-blue);
+}
+.text-saffron {
+  color: var(--saffron);
+}
+.text-tomato {
+  color: var(--tomato);
+}
+
+.bg-coffee {
+  background-color: var(--coffee);
+}
+.bg-teal {
+  background-color: var(--robin-egg-blue);
+}
+.bg-saffron {
+  background-color: var(--saffron);
+}
+.bg-tomato {
+  background-color: var(--tomato);
+}
+.bg-cream {
+  background-color: var(--floral-white);
+}
+
+.border-coffee {
+  border-color: var(--coffee);
+}
+.border-teal {
+  border-color: var(--robin-egg-blue);
+}
+.border-saffron {
+  border-color: var(--saffron);
+}
+.border-tomato {
+  border-color: var(--tomato);
+}
