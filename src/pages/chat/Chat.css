@@ -1,6 +1,4 @@
-/* ================================================
-   CHAT PAGE - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .chat-page {
   padding: var(--space-lg) 0;
@@ -19,7 +17,6 @@
   overflow: hidden;
 }
 
-/* Sidebar */
 .chat-sidebar {
   background: var(--floral-white);
   border-right: 3px solid var(--coffee);
@@ -139,7 +136,6 @@
   text-overflow: ellipsis;
 }
 
-/* Chat Main */
 .chat-main {
   display: flex;
   flex-direction: column;
@@ -170,7 +166,6 @@
   margin-bottom: var(--space-sm);
 }
 
-/* Chat Header */
 .chat-header {
   padding: var(--space-md) var(--space-lg);
   background: var(--robin-egg-blue);
@@ -207,7 +202,6 @@
   color: var(--floral-white);
 }
 
-/* Messages Area */
 .messages-area {
   flex: 1;
   overflow-y: auto;
@@ -291,7 +285,6 @@
   margin-top: 2px;
 }
 
-/* Message Form */
 .message-form {
   display: flex;
   gap: var(--space-sm);
@@ -342,7 +335,6 @@
   cursor: not-allowed;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .chat-page {
     height: calc(100vh - 160px);

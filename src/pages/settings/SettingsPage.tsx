@@ -33,7 +33,6 @@ export function SettingsPage() {
   };
 
   const handleDeleteAccount = () => {
-    // Would call API to delete account
     // eslint-disable-next-line no-alert
     alert("Account deletion would be implemented here");
     setShowDeleteConfirm(false);

@@ -50,7 +50,6 @@ export function Header() {
 
     if (isAuthenticated) {
       void fetchUnreadCount();
-      // Poll for new notifications every 30 seconds
       const interval = setInterval(() => {
         void fetchUnreadCount();
       }, 30_000);
@@ -60,7 +59,6 @@ export function Header() {
     }
   }, [isAuthenticated]);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (

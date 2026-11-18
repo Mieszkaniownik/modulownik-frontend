@@ -56,7 +56,6 @@ export function EditPostModal({
     floorId: "",
   });
 
-  // Initialize form data when post changes
   useEffect(() => {
     if (post && isOpen) {
       setFormData({

@@ -13,7 +13,6 @@
   gap: 1rem;
 }
 
-/* Chat Type Toggle */
 .chat-type-toggle {
   display: flex;
   gap: 0.5rem;
@@ -48,7 +47,6 @@
   color: var(--color-floral);
 }
 
-/* Search */
 .search-wrapper {
   position: relative;
   display: flex;
@@ -77,7 +75,6 @@
   border-color: var(--color-robin-egg);
 }
 
-/* Selected Users */
 .selected-users {
   display: flex;
   flex-wrap: wrap;
@@ -114,7 +111,6 @@
   background: rgba(255, 255, 255, 0.4);
 }
 
-/* Users List */
 .users-list {
   flex: 1;
   min-height: 200px;

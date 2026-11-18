@@ -67,7 +67,6 @@ export function useInfiniteScroll<T>({
     [cursor, fetchFn],
   );
 
-  // Initial load
   useEffect(() => {
     if (initialLoad) {
       void fetchData(true);
@@ -85,7 +84,6 @@ export function useInfiniteScroll<T>({
     void fetchData(true);
   }, [fetchData]);
 
-  // Intersection Observer callback for infinite scroll
   const lastElementRef = useCallback(
     (node: HTMLElement | null) => {
       if (isLoading || isLoadingMore) {

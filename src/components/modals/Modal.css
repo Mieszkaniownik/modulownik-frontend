@@ -1,6 +1,4 @@
-/* ================================================
-   MODALS - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .modal-overlay {
   position: fixed;
@@ -95,7 +93,6 @@
   gap: var(--space-lg);
 }
 
-/* Form Elements */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -147,7 +144,6 @@
   gap: var(--space-lg);
 }
 
-/* Type Selector */
 .type-selector {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -187,7 +183,6 @@
   text-transform: uppercase;
 }
 
-/* Scope Selector */
 .scope-selector {
   display: flex;
   flex-wrap: wrap;
@@ -215,7 +210,6 @@
   color: var(--coffee);
 }
 
-/* Category Selector */
 .category-selector {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -255,7 +249,6 @@
   text-transform: uppercase;
 }
 
-/* Condition Selector */
 .condition-selector {
   display: flex;
   flex-wrap: wrap;
@@ -283,7 +276,6 @@
   color: white;
 }
 
-/* Checkbox */
 .checkbox-label {
   display: flex;
   align-items: center;
@@ -307,7 +299,6 @@
   color: var(--charcoal);
 }
 
-/* Price Input */
 .price-input-wrapper {
   display: flex;
   flex-direction: column;
@@ -331,7 +322,6 @@
   color: var(--slate);
 }
 
-/* Modal Actions */
 .modal-actions {
   display: flex;
   justify-content: flex-end;
@@ -340,7 +330,6 @@
   border-top: 2px dashed var(--coffee-light);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .modal-overlay {
     padding: var(--space-sm);

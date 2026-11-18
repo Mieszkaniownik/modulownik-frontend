@@ -60,13 +60,11 @@ export function MarketplacePage() {
     [cursor, filter],
   );
 
-  // Initial load and filter change
   useEffect(() => {
     void fetchItems(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter]);
 
-  // Infinite scroll observer
   const lastItemRef = useCallback(
     (node: HTMLElement | null) => {
       if (loading || isLoadingMore) {

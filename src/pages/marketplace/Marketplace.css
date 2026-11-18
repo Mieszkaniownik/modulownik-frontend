@@ -1,12 +1,9 @@
-/* ================================================
-   MARKETPLACE PAGE - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .marketplace-page {
   padding: var(--space-xl) 0;
 }
 
-/* Header */
 .marketplace-header {
   margin-bottom: var(--space-xl);
 }
@@ -50,7 +47,6 @@
   color: var(--tomato);
 }
 
-/* Filters */
 .marketplace-filters {
   margin-bottom: var(--space-xl);
 }
@@ -88,14 +84,12 @@
   border-color: var(--robin-egg-dark);
 }
 
-/* Marketplace Grid */
 .marketplace-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--space-lg);
 }
 
-/* Item Card */
 .item-card {
   position: relative;
   display: block;
@@ -138,7 +132,7 @@
   font-size: 1.5rem;
   color: var(--coffee);
   margin-bottom: var(--space-sm);
-  padding-right: 60px; /* Space for badge */
+  padding-right: 60px; 
 }
 
 .item-card-description {
@@ -221,7 +215,6 @@
   width: 100%;
 }
 
-/* States */
 .marketplace-content .loading-state,
 .marketplace-content .error-state,
 .marketplace-content .empty-state {
@@ -231,7 +224,6 @@
   box-shadow: var(--shadow-md);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .marketplace-header .header-content {
     flex-direction: column;
@@ -251,10 +243,6 @@
     grid-template-columns: 1fr;
   }
 }
-
-/* ================================================
-   MARKETPLACE ITEM DETAIL PAGE
-   ================================================ */
 
 .item-detail {
   background: white;
@@ -310,7 +298,6 @@
   gap: var(--space-sm);
 }
 
-/* Price Card */
 .item-price-card {
   display: flex;
   flex-direction: column;
@@ -354,7 +341,6 @@
   opacity: 0.8;
 }
 
-/* Item Info Grid */
 .item-info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -365,7 +351,6 @@
   margin-bottom: var(--space-xl);
 }
 
-/* Item Description */
 .item-description {
   margin-bottom: var(--space-xl);
 }
@@ -384,7 +369,6 @@
   white-space: pre-wrap;
 }
 
-/* Seller Section */
 .seller-section {
   padding: var(--space-lg);
   background: var(--floral-white);
@@ -449,7 +433,6 @@
   color: var(--saffron);
 }
 
-/* Actions Bar */
 .item-actions-bar {
   padding: var(--space-xl);
   background: var(--floral-white);
@@ -475,14 +458,12 @@
   flex-wrap: wrap;
 }
 
-/* Header Actions */
 .header-actions {
   display: flex;
   align-items: center;
   gap: var(--space-lg);
 }
 
-/* Infinite Scroll */
 .loading-more {
   display: flex;
   align-items: center;
@@ -514,7 +495,6 @@
   margin-top: var(--space-lg);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .item-detail-header {
     flex-direction: column;

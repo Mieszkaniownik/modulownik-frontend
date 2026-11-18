@@ -41,7 +41,6 @@ export const useAuthStore = create<AuthState>()(
             isAuthenticated: true,
             isLoading: false,
           });
-          // Fetch user details
           await get().fetchUser();
         } catch (error) {
           set({ isLoading: false });
@@ -59,7 +58,6 @@ export const useAuthStore = create<AuthState>()(
             isAuthenticated: true,
             isLoading: false,
           });
-          // Fetch user details
           await get().fetchUser();
         } catch (error) {
           set({ isLoading: false });

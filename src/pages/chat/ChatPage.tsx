@@ -61,7 +61,6 @@ export function ChatPage() {
       setSending(true);
       await chatApi.sendMessage(selectedRoom.id, newMessage);
       setNewMessage("");
-      // Refresh messages
       const data = await chatApi.getMessages(selectedRoom.id);
       setMessages(Array.isArray(data) ? data : []);
     } catch (error) {

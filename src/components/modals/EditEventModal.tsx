@@ -18,7 +18,6 @@ const EVENT_SCOPES: { value: EventScope; label: string }[] = [
   { value: "MODULE", label: "Module" },
 ];
 
-// Helper to convert ISO date to local datetime-local input format
 const toDateTimeLocal = (isoString: string | undefined): string => {
   if (!isoString) {
     return "";
@@ -54,7 +53,6 @@ export function EditEventModal({
     floorId: "",
   });
 
-  // Initialize form data when event changes
   useEffect(() => {
     if (event && isOpen) {
       setFormData({
