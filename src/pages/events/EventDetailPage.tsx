@@ -37,7 +37,6 @@ export function EventDetailPage() {
       try {
         const data = await eventsApi.getById(id);
         setEvent(data);
-        // Check if user is attending - attendees contain userId or nested user.id
         if (user && data.attendees) {
           setIsAttending(
             data.attendees.some(
@@ -85,7 +84,6 @@ export function EventDetailPage() {
         await eventsApi.updateAttendance(id, "GOING");
         setIsAttending(true);
       }
-      // Refresh event data
       const data = await eventsApi.getById(id);
       setEvent(data);
     } catch (error) {

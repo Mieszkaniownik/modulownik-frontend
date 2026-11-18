@@ -1,18 +1,8 @@
-/* Google Fonts Import - must be first */
+
 @import url("https://fonts.googleapis.com/css2?family=Bungee&family=Righteous&family=Poppins:wght@400;500;600;700&family=Bebas+Neue&display=swap");
 
-/* ================================================
-   MODULOWNIK - RETRO ATOMIC AGE DESIGN SYSTEM
-   Color Palette:
-   - Coffee: #804D37
-   - Robin Egg Blue: #43C6C3
-   - Floral White: #F5F4ED
-   - Saffron: #F2C749
-   - Tomato: #F75A33
-   ================================================ */
-
 :root {
-  /* Primary Colors */
+
   --coffee: #804d37;
   --coffee-light: #9a6b57;
   --coffee-dark: #5c3728;
@@ -28,13 +18,11 @@
   --tomato-dark: #d44422;
   --tomato-light: #f9785a;
 
-  /* Neutral Tones */
   --cream: #fdf9f0;
   --beige: #ede8db;
   --charcoal: #2d2d2d;
   --slate: #4a4a4a;
 
-  /* Semantic Colors (Light Mode) */
   --bg-primary: var(--floral-white);
   --bg-secondary: var(--cream);
   --bg-card: white;
@@ -45,13 +33,11 @@
   --border-color: var(--coffee-light);
   --border-light: var(--beige);
 
-  /* Typography */
   --font-display: "Bungee", cursive;
   --font-heading: "Bebas Neue", sans-serif;
   --font-accent: "Righteous", cursive;
   --font-body: "Poppins", sans-serif;
 
-  /* Spacing */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -60,14 +46,12 @@
   --space-2xl: 3rem;
   --space-3xl: 4rem;
 
-  /* Border Radius */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 20px;
   --radius-full: 9999px;
 
-  /* Shadows */
   --shadow-sm: 2px 2px 0 var(--coffee);
   --shadow-md: 4px 4px 0 var(--coffee);
   --shadow-lg: 6px 6px 0 var(--coffee);
@@ -76,36 +60,29 @@
   --shadow-glow-blue: 0 0 20px rgba(67, 198, 195, 0.4);
   --shadow-glow-saffron: 0 0 20px rgba(242, 199, 73, 0.4);
 
-  /* Transitions */
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;
   --transition-slow: 0.4s ease;
 
-  /* Z-Index */
   --z-dropdown: 100;
   --z-sticky: 200;
   --z-modal: 300;
   --z-toast: 400;
 }
 
-/* ================================================
-   DARK MODE THEME
-   ================================================ */
 :root.dark {
-  /* Adjusted Primary Colors for Dark Mode */
+
   --coffee: #c4917a;
   --coffee-light: #d4a893;
   --coffee-dark: #a67560;
   --floral-white: #1a1a1a;
   --floral-white-dark: #242424;
 
-  /* Neutral Tones - Dark */
   --cream: #2d2d2d;
   --beige: #3d3d3d;
   --charcoal: #f0f0f0;
   --slate: #b0b0b0;
 
-  /* Semantic Colors (Dark Mode) */
   --bg-primary: #1a1a1a;
   --bg-secondary: #242424;
   --bg-card: #2d2d2d;
@@ -116,7 +93,6 @@
   --border-color: #4d4d4d;
   --border-light: #3d3d3d;
 
-  /* Adjusted Shadows for Dark */
   --shadow-sm: 2px 2px 0 rgba(0, 0, 0, 0.3);
   --shadow-md: 4px 4px 0 rgba(0, 0, 0, 0.3);
   --shadow-lg: 6px 6px 0 rgba(0, 0, 0, 0.3);
@@ -124,7 +100,6 @@
   --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
-/* Reset & Base */
 *,
 *::before,
 *::after {
@@ -153,7 +128,6 @@ body {
     color var(--transition-normal);
 }
 
-/* Background Pattern */
 body::before {
   content: "";
   position: fixed;
@@ -187,7 +161,6 @@ body::before {
   flex-direction: column;
 }
 
-/* Typography */
 h1,
 h2,
 h3,
@@ -244,7 +217,6 @@ a:hover {
   color: var(--robin-egg-dark);
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -357,7 +329,6 @@ a:hover {
   font-size: 1.3rem;
 }
 
-/* Form Elements */
 .form-group {
   margin-bottom: var(--space-lg);
 }
@@ -399,7 +370,6 @@ a:hover {
   opacity: 0.6;
 }
 
-/* Cards */
 .card {
   background: white;
   border: 3px solid var(--coffee);
@@ -430,7 +400,6 @@ a:hover {
   border-top: 2px solid var(--coffee-light);
 }
 
-/* Badges */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -467,7 +436,6 @@ a:hover {
   border-color: var(--coffee);
 }
 
-/* Post type badges */
 .badge-announcement {
   background: var(--robin-egg-light);
   color: var(--robin-egg-dark);
@@ -499,7 +467,6 @@ a:hover {
   border-color: #4aab8b;
 }
 
-/* Event scope badges */
 .badge-campus {
   background: var(--robin-egg-light);
   color: var(--robin-egg-dark);
@@ -521,7 +488,6 @@ a:hover {
   border-color: var(--coffee);
 }
 
-/* Loading Spinner */
 .loading-screen {
   min-height: 100vh;
   display: flex;
@@ -619,7 +585,6 @@ a:hover {
   letter-spacing: 0.1em;
 }
 
-/* Decorative Elements */
 .retro-divider {
   display: flex;
   align-items: center;
@@ -645,7 +610,6 @@ a:hover {
   font-size: 1.5rem;
 }
 
-/* Starburst */
 .starburst {
   position: relative;
   display: inline-flex;
@@ -675,7 +639,6 @@ a:hover {
   text-align: center;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 12px;
   height: 12px;
@@ -696,19 +659,16 @@ a:hover {
   background: var(--robin-egg-dark);
 }
 
-/* Focus Styles */
 :focus-visible {
   outline: 3px solid var(--robin-egg-blue);
   outline-offset: 2px;
 }
 
-/* Selection */
 ::selection {
   background: rgba(67, 198, 195, 0.3);
   color: var(--charcoal);
 }
 
-/* Utility Classes */
 .text-center {
   text-align: center;
 }
@@ -768,7 +728,6 @@ a:hover {
   margin-bottom: var(--space-xl);
 }
 
-/* Container */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -776,7 +735,6 @@ a:hover {
   padding: 0 var(--space-lg);
 }
 
-/* Grid */
 .grid {
   display: grid;
   gap: var(--space-lg);
@@ -810,7 +768,6 @@ a:hover {
   }
 }
 
-/* Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -854,7 +811,6 @@ a:hover {
   animation: slideIn 0.5s ease forwards;
 }
 
-/* Empty States */
 .empty-state {
   display: flex;
   flex-direction: column;

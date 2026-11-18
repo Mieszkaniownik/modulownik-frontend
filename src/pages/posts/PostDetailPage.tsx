@@ -34,7 +34,6 @@ export function PostDetailPage() {
 
   const EMOJI_OPTIONS = ["❤️", "👍", "👏", "🔥", "😂", "😢", "🎉", "💡"];
 
-  // Close emoji picker on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -58,7 +57,6 @@ export function PostDetailPage() {
       try {
         const data = await postsApi.getById(id);
         setPost(data);
-        // Check if current user has reacted
         if (user && data.reactions) {
           setHasReacted(
             data.reactions.some(
@@ -98,7 +96,6 @@ export function PostDetailPage() {
     try {
       await postsApi.createComment(id, commentText.trim());
       setCommentText("");
-      // Refresh post to get new comments
       const data = await postsApi.getById(id);
       setPost(data);
     } catch (error) {
@@ -115,10 +112,8 @@ export function PostDetailPage() {
     try {
       await postsApi.toggleReaction(id, emoji);
       setShowEmojiPicker(false);
-      // Refresh post to get updated reaction count
       const data = await postsApi.getById(id);
       setPost(data);
-      // Check if user now has a reaction
       if (user && data.reactions) {
         setHasReacted(
           data.reactions.some((r: { userId: string }) => r.userId === user.id),

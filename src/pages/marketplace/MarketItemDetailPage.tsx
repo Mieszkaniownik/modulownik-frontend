@@ -60,7 +60,6 @@ export function MarketItemDetailPage() {
     }
     setIsContacting(true);
     try {
-      // Create or get existing chat with seller
       const chat = await chatApi.createRoom(
         [item.sellerId],
         `About: ${item.title}`,
@@ -100,7 +99,6 @@ export function MarketItemDetailPage() {
     }
     try {
       await marketplaceApi.update(id, { status });
-      // Refresh item
       const data = await marketplaceApi.getById(id);
       setItem(data);
     } catch (error) {

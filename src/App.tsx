@@ -27,7 +27,6 @@ import {
 import { useAuthStore } from "./stores";
 import "./styles/atomic.css";
 
-// Protected Route Component
 function ProtectedRoute({
   children,
 }: {
@@ -56,7 +55,6 @@ function ProtectedRoute({
   return children;
 }
 
-// Auth Route - redirects to dashboard if already logged in
 function AuthRoute({
   children,
 }: {

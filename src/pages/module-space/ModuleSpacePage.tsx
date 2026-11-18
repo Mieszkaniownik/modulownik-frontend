@@ -45,25 +45,20 @@ export function ModuleSpacePage() {
   const [availableModules, setAvailableModules] = useState<Module[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Chores state
   const [chores, setChores] = useState<Chore[]>([]);
   const [moduleMessages, setModuleMessages] = useState<ModuleMessage[]>([]);
 
-  // Shopping state
   const [shoppingLists, setShoppingLists] = useState<ShoppingList[]>([]);
   const [shoppingRotation, setShoppingRotation] = useState<ShoppingRotation[]>(
     [],
   );
 
-  // Finance state
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [settlements, setSettlements] = useState<Settlement[]>([]);
   const [balances, setBalances] = useState<UserBalance[]>([]);
 
-  // Invoice state
   const [invoices, setInvoices] = useState<Invoice[]>([]);
 
-  // Load available modules from user's room
   useEffect(() => {
     const fetchModules = async () => {
       if (!user?.roomId) {
@@ -71,10 +66,8 @@ export function ModuleSpacePage() {
       }
 
       try {
-        // Get user's room to find module
         const rooms = await locationsApi.getRooms(user.roomId);
         if (rooms.length > 0) {
-          // For now, just get the module the user is in
           const moduleId = rooms[0].moduleId;
           const modules = await locationsApi.getModules(moduleId);
           setAvailableModules(modules);
@@ -90,7 +83,6 @@ export function ModuleSpacePage() {
     void fetchModules();
   }, [user?.roomId]);
 
-  // Load data based on active tab and selected module
   useEffect(() => {
     if (!selectedModuleId) {
       setIsLoading(false);
@@ -161,7 +153,6 @@ export function ModuleSpacePage() {
       await choresApi.logChore(choreId, {
         status: completed ? "COMPLETED" : "SKIPPED",
       });
-      // Refresh chores
       const choresData = await choresApi.getChores({
         moduleId: selectedModuleId,
       });

@@ -56,7 +56,6 @@ export function EditMarketItemModal({
     dormId: "",
   });
 
-  // Initialize form data when item changes
   useEffect(() => {
     if (item && isOpen) {
       const isFree = !item.price || item.price === 0;

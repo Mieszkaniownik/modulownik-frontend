@@ -1,6 +1,4 @@
-/* ================================================
-   FOOTER - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .footer {
   position: relative;
@@ -23,7 +21,6 @@
   margin-bottom: var(--space-2xl);
 }
 
-/* Brand Section */
 .footer-brand {
   max-width: 300px;
 }
@@ -57,7 +54,6 @@
   margin: 0;
 }
 
-/* Links Sections */
 .footer-links h4 {
   font-family: var(--font-heading);
   font-size: 1.2rem;
@@ -87,7 +83,6 @@
   padding-left: var(--space-sm);
 }
 
-/* Atomic Decoration */
 .footer-decoration {
   display: flex;
   align-items: center;
@@ -152,7 +147,6 @@
   }
 }
 
-/* Footer Bottom */
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -183,7 +177,6 @@
   color: var(--robin-egg-blue);
 }
 
-/* Decorative Wave */
 .footer-wave {
   position: absolute;
   top: 0;
@@ -200,7 +193,6 @@
   height: 100%;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .footer-content {
     grid-template-columns: 1fr 1fr;

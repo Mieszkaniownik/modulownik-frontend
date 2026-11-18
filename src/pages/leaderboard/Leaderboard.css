@@ -1,18 +1,14 @@
-/* ================================================
-   LEADERBOARD PAGE - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .leaderboard-page {
   padding: var(--space-xl) 0;
 }
 
-/* Header */
 .leaderboard-header {
   text-align: center;
   margin-bottom: var(--space-xl);
 }
 
-/* Podium */
 .podium {
   display: flex;
   justify-content: center;
@@ -100,7 +96,6 @@
   background: linear-gradient(to bottom, #cd7f32, #a0522d);
 }
 
-/* Rankings Table */
 .rankings-table {
   background: white;
   border: 3px solid var(--coffee);
@@ -200,7 +195,6 @@
   color: var(--saffron);
 }
 
-/* Your Rank */
 .your-rank {
   margin-top: var(--space-xl);
   padding: var(--space-lg);
@@ -240,7 +234,6 @@
   color: var(--saffron);
 }
 
-/* States */
 .leaderboard-content .loading-state,
 .leaderboard-content .error-state,
 .leaderboard-content .empty-state {
@@ -250,7 +243,6 @@
   box-shadow: var(--shadow-md);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .podium {
     flex-direction: column;

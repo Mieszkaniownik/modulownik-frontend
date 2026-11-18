@@ -190,7 +190,6 @@
   color: var(--coffee);
 }
 
-/* Issue Modal */
 .issue-modal-overlay {
   position: fixed;
   inset: 0;
