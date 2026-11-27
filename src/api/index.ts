@@ -157,6 +157,89 @@ export const accountApi = {
   },
 };
 
+export interface AdminStats {
+  users: number;
+  posts: number;
+  marketItems: number;
+  pendingReports: number;
+}
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  nickname?: string | null;
+  isAdmin: boolean;
+  isBanned: boolean;
+  isVerified: boolean;
+  createdAt: string;
+}
+
+export interface AdminReport {
+  id: string;
+  reason: string;
+  description?: string | null;
+  status: string;
+  createdAt: string;
+  author?: AdminUser;
+  reportedUser?: AdminUser | null;
+  post?: { id: string; title?: string; content?: string } | null;
+}
+
+export const adminApi = {
+  getStats: async (): Promise<AdminStats> => {
+    const response = await api.get("/admin/stats");
+    return response.data;
+  },
+
+  listUsers: async (
+    search?: string,
+  ): Promise<{ items: AdminUser[]; total: number }> => {
+    const response = await api.get("/admin/users", { params: { search } });
+    return response.data;
+  },
+
+  setBan: async (userId: string, banned: boolean): Promise<AdminUser> => {
+    const response = await api.patch(`/admin/users/${userId}/ban`, { banned });
+    return response.data;
+  },
+
+  listReports: async (status?: string): Promise<AdminReport[]> => {
+    const response = await api.get("/admin/reports", { params: { status } });
+    return response.data;
+  },
+
+  updateReport: async (id: string, status: string): Promise<unknown> => {
+    const response = await api.patch(`/admin/reports/${id}`, { status });
+    return response.data;
+  },
+
+  deletePost: async (id: string): Promise<void> => {
+    await api.delete(`/admin/posts/${id}`);
+  },
+
+  deleteComment: async (id: string): Promise<void> => {
+    await api.delete(`/admin/comments/${id}`);
+  },
+
+  deleteMarketItem: async (id: string): Promise<void> => {
+    await api.delete(`/admin/market-items/${id}`);
+  },
+};
+
+export const reportsApi = {
+  create: async (data: {
+    reason: string;
+    description?: string;
+    reportedUserId?: string;
+    postId?: string;
+  }): Promise<unknown> => {
+    const response = await api.post("/reports", data);
+    return response.data;
+  },
+};
+
 export interface UploadResponse {
   filename: string;
   url: string;

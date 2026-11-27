@@ -18,6 +18,7 @@ export { ModuleSpacePage } from "./module-space";
 export { OnboardingPage } from "./onboarding";
 export { LandingPage } from "./landing";
 export { PrivacyPage, TermsPage } from "./legal";
+export { AdminPage } from "./admin";
 
 export { ServicesPage } from "./services";
 export { FoodSharingPage } from "./food-sharing";

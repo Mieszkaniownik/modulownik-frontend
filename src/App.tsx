@@ -9,6 +9,7 @@ import {
 
 import { Layout } from "./components/layout";
 import {
+  AdminPage,
   AlertsPage,
   ChatPage,
   DashboardPage,
@@ -70,7 +71,7 @@ function RootGate(): React.ReactNode {
     return <LandingPage />;
   }
 
-  if (user !== null && user.roomId == null) {
+  if (user !== null && user.roomId == null && !user.isAdmin) {
     return <Navigate to="/onboarding" replace />;
   }
 
@@ -110,6 +111,18 @@ function AuthRoute({
     return <Navigate to="/" replace />;
   }
 
+  return children;
+}
+
+function AdminRoute({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.ReactNode {
+  const user = useAuthStore((state) => state.user);
+  if (!user?.isAdmin) {
+    return <Navigate to="/" replace />;
+  }
   return children;
 }
 
@@ -194,6 +207,14 @@ function App() {
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="module-space" element={<ModuleSpacePage />} />
+          <Route
+            path="admin"
+            element={
+              <AdminRoute>
+                <AdminPage />
+              </AdminRoute>
+            }
+          />
 
           {/* Community Module Routes */}
           <Route path="services" element={<ServicesPage />} />
