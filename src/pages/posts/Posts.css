@@ -653,3 +653,8 @@
 .report-success.error {
   color: var(--color-tomato, var(--tomato));
 }
+
+.comment-reported {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}

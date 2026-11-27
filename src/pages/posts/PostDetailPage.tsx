@@ -37,6 +37,9 @@ export function PostDetailPage() {
   const [reportStatus, setReportStatus] = useState<"idle" | "sent" | "error">(
     "idle",
   );
+  const [reportedComments, setReportedComments] = useState<Set<string>>(
+    new Set(),
+  );
   const emojiPickerRef = useRef<HTMLDivElement>(null);
 
   const EMOJI_OPTIONS = ["❤️", "👍", "👏", "🔥", "😂", "😢", "🎉", "💡"];
@@ -177,6 +180,14 @@ export function PostDetailPage() {
       setReportStatus("sent");
     } catch {
       setReportStatus("error");
+    }
+  };
+
+  const handleReportComment = async (commentId: string) => {
+    try {
+      await reportsApi.create({ reason: "INAPPROPRIATE", commentId });
+      setReportedComments((previous) => new Set(previous).add(commentId));
+    } catch {
     }
   };
 
@@ -438,7 +449,17 @@ export function PostDetailPage() {
                         >
                           <Trash2 size={14} />
                         </button>
-                      ) : null}
+                      ) : reportedComments.has(comment.id) ? (
+                        <span className="comment-reported">Reported</span>
+                      ) : (
+                        <button
+                          className="delete-comment-btn"
+                          onClick={() => void handleReportComment(comment.id)}
+                          title="Report comment"
+                        >
+                          <Flag size={14} />
+                        </button>
+                      )}
                     </div>
                   </div>
                   <p className="comment-content">{comment.content}</p>

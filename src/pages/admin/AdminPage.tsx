@@ -77,6 +77,30 @@ export function AdminPage() {
     }
   };
 
+  const handleDeleteComment = async (report: AdminReport) => {
+    if (!report.comment) {
+      return;
+    }
+    try {
+      await adminApi.deleteComment(report.comment.id);
+      await handleReport(report, "RESOLVED");
+    } catch {
+      setError("Could not delete the comment.");
+    }
+  };
+
+  const handleDeleteMessage = async (report: AdminReport) => {
+    if (!report.message) {
+      return;
+    }
+    try {
+      await adminApi.deleteMessage(report.message.id);
+      await handleReport(report, "RESOLVED");
+    } catch {
+      setError("Could not delete the message.");
+    }
+  };
+
   return (
     <div className="admin-page">
       <div className="container">
@@ -207,6 +231,16 @@ export function AdminPage() {
                       {report.post.title ?? report.post.content?.slice(0, 120)}
                     </p>
                   ) : null}
+                  {report.comment ? (
+                    <p className="admin-report-text muted">
+                      Comment: {report.comment.content.slice(0, 160)}
+                    </p>
+                  ) : null}
+                  {report.message ? (
+                    <p className="admin-report-text muted">
+                      Message: {report.message.content.slice(0, 160)}
+                    </p>
+                  ) : null}
                   <p className="admin-row-sub">
                     Reported by {report.author?.email ?? "unknown"}
                     {report.reportedUser
@@ -235,6 +269,24 @@ export function AdminPage() {
                         onClick={() => void handleDeletePost(report)}
                       >
                         <Trash2 size={16} /> Delete post
+                      </button>
+                    ) : null}
+                    {report.comment ? (
+                      <button
+                        type="button"
+                        className="admin-action danger"
+                        onClick={() => void handleDeleteComment(report)}
+                      >
+                        <Trash2 size={16} /> Delete comment
+                      </button>
+                    ) : null}
+                    {report.message ? (
+                      <button
+                        type="button"
+                        className="admin-action danger"
+                        onClick={() => void handleDeleteMessage(report)}
+                      >
+                        <Trash2 size={16} /> Delete message
                       </button>
                     ) : null}
                   </div>

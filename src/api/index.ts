@@ -248,6 +248,8 @@ export interface AdminReport {
   author?: AdminUser;
   reportedUser?: AdminUser | null;
   post?: { id: string; title?: string; content?: string } | null;
+  comment?: { id: string; content: string } | null;
+  message?: { id: string; content: string } | null;
 }
 
 export const adminApi = {
@@ -286,6 +288,10 @@ export const adminApi = {
     await api.delete(`/admin/comments/${id}`);
   },
 
+  deleteMessage: async (id: string): Promise<void> => {
+    await api.delete(`/admin/messages/${id}`);
+  },
+
   deleteMarketItem: async (id: string): Promise<void> => {
     await api.delete(`/admin/market-items/${id}`);
   },
@@ -297,6 +303,8 @@ export const reportsApi = {
     description?: string;
     reportedUserId?: string;
     postId?: string;
+    commentId?: string;
+    messageId?: string;
   }): Promise<unknown> => {
     const response = await api.post("/reports", data);
     return response.data;
