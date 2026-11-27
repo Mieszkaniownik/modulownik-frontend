@@ -150,3 +150,26 @@
   color: var(--text-secondary);
   padding: var(--space-lg) 0;
 }
+
+.onboarding-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px dashed var(--border-light);
+}
+
+.onboarding-inline-form .retro-input {
+  flex: 1 1 140px;
+  padding: 8px 12px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.onboarding-inline-form .btn {
+  flex-shrink: 0;
+}

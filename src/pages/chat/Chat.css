@@ -380,3 +380,23 @@
     max-width: 85%;
   }
 }
+
+.message-report-btn {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.5;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.message-report-btn:hover {
+  opacity: 1;
+}
+
+.message-reported {
+  font-size: 0.65rem;
+  opacity: 0.7;
+}

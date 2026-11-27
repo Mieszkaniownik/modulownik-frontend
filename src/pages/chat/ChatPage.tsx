@@ -1,7 +1,7 @@
-import { Plus } from "lucide-react";
+import { Flag, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { chatApi } from "../../api";
+import { chatApi, reportsApi } from "../../api";
 import { CreateChatModal } from "../../components/modals";
 import { useAuthStore } from "../../stores/auth-store";
 import type { ChatRoom, Message } from "../../types";
@@ -16,7 +16,18 @@ export function ChatPage() {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [reportedMessages, setReportedMessages] = useState<Set<string>>(
+    new Set(),
+  );
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const handleReportMessage = async (messageId: string) => {
+    try {
+      await reportsApi.create({ reason: "HARASSMENT", messageId });
+      setReportedMessages((previous) => new Set(previous).add(messageId));
+    } catch {
+    }
+  };
 
   useEffect(() => {
     const fetchRooms = async () => {
@@ -194,6 +205,24 @@ export function ChatPage() {
                             <span className="message-time">
                               {formatTime(message.createdAt)}
                             </span>
+                            {message.senderId !== user?.id && message.id ? (
+                              reportedMessages.has(message.id) ? (
+                                <span className="message-reported">
+                                  Reported
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  className="message-report-btn"
+                                  title="Report message"
+                                  onClick={() =>
+                                    void handleReportMessage(message.id)
+                                  }
+                                >
+                                  <Flag size={12} />
+                                </button>
+                              )
+                            ) : null}
                           </div>
                           <span className="message-date">
                             {formatDate(message.createdAt)}

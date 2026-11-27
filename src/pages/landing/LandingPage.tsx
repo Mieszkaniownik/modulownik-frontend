@@ -5,13 +5,30 @@ import {
   Mail,
   MapPin,
   ShieldCheck,
-  ShoppingCart,
   Store,
   Wallet,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import "./Landing.css";
+
+const screenshots = [
+  {
+    src: "/screenshots/module-space.png",
+    alt: "Module space with chores, shopping and shared finances",
+    label: "Your module — chores, shopping and money in one place",
+  },
+  {
+    src: "/screenshots/marketplace.png",
+    alt: "Dorm marketplace with listings",
+    label: "A marketplace for the dorm",
+  },
+  {
+    src: "/screenshots/events.png",
+    alt: "Dorm events feed",
+    label: "Events and announcements",
+  },
+];
 
 const features = [
   {
@@ -95,31 +112,12 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="landing-preview" aria-hidden="true">
-            <div className="landing-preview-card">
-              <div className="landing-preview-head">
-                <span>Module A · Floor 3</span>
-                <span className="landing-preview-pill">This week</span>
-              </div>
-              <div className="landing-preview-row">
-                <ShoppingCart size={16} />
-                <span>Groceries</span>
-                <span className="landing-preview-amount">42.50 zł</span>
-              </div>
-              <div className="landing-preview-row">
-                <ListChecks size={16} />
-                <span>Kitchen duty</span>
-                <span className="landing-preview-tag">You</span>
-              </div>
-              <div className="landing-preview-row">
-                <Wallet size={16} />
-                <span>Internet bill</span>
-                <span className="landing-preview-amount">30.00 zł</span>
-              </div>
-              <div className="landing-preview-split">
-                <span>Split 4 ways</span>
-                <span>Everyone owes 7.50 zł</span>
-              </div>
+          <div className="landing-preview">
+            <div className="landing-shot-frame">
+              <img
+                src="/screenshots/dashboard.png"
+                alt="The Modułownik dashboard"
+              />
             </div>
           </div>
         </section>
@@ -156,6 +154,20 @@ export function LandingPage() {
           <Link to="/register" className="landing-btn landing-btn-primary">
             Get started <ArrowRight size={18} />
           </Link>
+        </section>
+
+        <section className="landing-gallery">
+          <h2>A look inside</h2>
+          <div className="landing-gallery-grid">
+            {screenshots.map((shot) => (
+              <figure key={shot.src} className="landing-gallery-item">
+                <div className="landing-shot-frame">
+                  <img src={shot.src} alt={shot.alt} loading="lazy" />
+                </div>
+                <figcaption>{shot.label}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
       </main>
 

@@ -9,7 +9,7 @@ export function VerifyEmailPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token");
-  const { loginWithToken } = useAuthStore();
+  const { loginWithTokens } = useAuthStore();
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<"verifying" | "success" | "error">(
     "verifying",
@@ -29,14 +29,17 @@ export function VerifyEmailPage() {
     void (async () => {
       try {
         const response = await authApi.verifyEmail(token);
-        await loginWithToken(response.token);
+        await loginWithTokens({
+          token: response.token,
+          refreshToken: response.refreshToken,
+        });
         setStatus("success");
       } catch {
         setStatus("error");
         setError("Verification link is invalid or expired.");
       }
     })();
-  }, [token, loginWithToken]);
+  }, [token, loginWithTokens]);
 
   return (
     <div className="auth-page">
