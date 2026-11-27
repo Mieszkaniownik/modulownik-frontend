@@ -240,6 +240,30 @@ export const reportsApi = {
   },
 };
 
+export const blocksApi = {
+  list: async (): Promise<
+    {
+      id: string;
+      firstName: string;
+      lastName: string;
+      nickname?: string | null;
+    }[]
+  > => {
+    const response = await api.get("/blocks");
+    return response.data;
+  },
+
+  block: async (userId: string): Promise<unknown> => {
+    const response = await api.post(`/blocks/${userId}`);
+    return response.data;
+  },
+
+  unblock: async (userId: string): Promise<unknown> => {
+    const response = await api.delete(`/blocks/${userId}`);
+    return response.data;
+  },
+};
+
 export interface UploadResponse {
   filename: string;
   url: string;

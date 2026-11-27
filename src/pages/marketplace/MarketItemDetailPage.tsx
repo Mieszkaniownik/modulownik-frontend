@@ -2,9 +2,11 @@ import {
   ArrowLeft,
   DollarSign,
   Edit,
+  Flag,
   MapPin,
   MessageSquare,
   Package,
+  ShieldOff,
   Tag,
   Trash2,
   User,
@@ -12,7 +14,7 @@ import {
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import { chatApi, marketplaceApi } from "../../api";
+import { blocksApi, chatApi, marketplaceApi, reportsApi } from "../../api";
 import { EditMarketItemModal } from "../../components/modals";
 import { useAuthStore } from "../../stores";
 import type { MarketItem } from "../../types";
@@ -26,6 +28,37 @@ export function MarketItemDetailPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isContacting, setIsContacting] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
+  const [sellerNotice, setSellerNotice] = useState<string | null>(null);
+
+  const handleBlockSeller = async () => {
+    if (!item) {
+      return;
+    }
+    try {
+      await blocksApi.block(item.sellerId);
+      setSellerNotice(
+        "Seller blocked. You won't see their content or messages.",
+      );
+    } catch {
+      setSellerNotice("Could not block this seller.");
+    }
+  };
+
+  const handleReportSeller = async () => {
+    if (!item) {
+      return;
+    }
+    try {
+      await reportsApi.create({
+        reason: "INAPPROPRIATE",
+        description: `Reported listing: ${item.title}`,
+        reportedUserId: item.sellerId,
+      });
+      setSellerNotice("Report sent to the moderators.");
+    } catch {
+      setSellerNotice("Could not send the report.");
+    }
+  };
 
   useEffect(() => {
     const fetchItem = async () => {
@@ -342,6 +375,27 @@ export function MarketItemDetailPage() {
                 )}
               </div>
             </div>
+            {!isOwner && isAuthenticated ? (
+              <div className="seller-moderation">
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => void handleBlockSeller()}
+                >
+                  <ShieldOff size={14} /> Block seller
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => void handleReportSeller()}
+                >
+                  <Flag size={14} /> Report
+                </button>
+                {sellerNotice ? (
+                  <span className="seller-notice">{sellerNotice}</span>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
           {/* Action Buttons */}
