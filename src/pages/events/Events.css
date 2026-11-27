@@ -194,7 +194,10 @@
   .scope-filters {
     overflow-x: auto;
     flex-wrap: nowrap;
+    max-width: 100%;
+    width: 100%;
     padding-bottom: var(--space-sm);
+    -webkit-overflow-scrolling: touch;
   }
 
   .filter-btn {
