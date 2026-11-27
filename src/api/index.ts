@@ -444,6 +444,24 @@ export const locationsApi = {
     const response = await api.patch("/locations/my-room", { roomId });
     return response.data;
   },
+
+  createModule: async (data: {
+    name: string;
+    floorId: string;
+    description?: string;
+  }): Promise<{ id: string; name: string }> => {
+    const response = await api.post("/locations/modules", data);
+    return response.data;
+  },
+
+  createRoom: async (data: {
+    number: string;
+    moduleId: string;
+    capacity?: number;
+  }): Promise<{ id: string; number: string }> => {
+    const response = await api.post("/locations/rooms", data);
+    return response.data;
+  },
 };
 
 export interface PaginatedPostsResponse {

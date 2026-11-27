@@ -29,6 +29,15 @@ export function OnboardingPage() {
   const [dormId, setDormId] = useState<string | null>(null);
   const [floorId, setFloorId] = useState<string | null>(null);
   const [moduleId, setModuleId] = useState<string | null>(null);
+  const [newModuleName, setNewModuleName] = useState("");
+  const [newRoomNumber, setNewRoomNumber] = useState("");
+  const [newRoomCapacity, setNewRoomCapacity] = useState(2);
+  const [creating, setCreating] = useState(false);
+
+  const refreshHierarchy = async () => {
+    const data = await locationsApi.getHierarchy();
+    setHierarchy(data);
+  };
 
   useEffect(() => {
     void (async () => {
@@ -107,6 +116,50 @@ export function OnboardingPage() {
       );
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleCreateModule = async () => {
+    if (!floor || newModuleName.trim().length === 0) {
+      return;
+    }
+    setCreating(true);
+    setError(null);
+    try {
+      const created = await locationsApi.createModule({
+        name: newModuleName.trim(),
+        floorId: floor.id,
+      });
+      setNewModuleName("");
+      await refreshHierarchy();
+      setModuleId(created.id);
+      setStep("room");
+    } catch {
+      setError(
+        "Could not create the module. The name may already be used on this floor.",
+      );
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  const handleCreateRoom = async () => {
+    if (!module_ || newRoomNumber.trim().length === 0) {
+      return;
+    }
+    setCreating(true);
+    setError(null);
+    try {
+      const created = await locationsApi.createRoom({
+        number: newRoomNumber.trim(),
+        moduleId: module_.id,
+        capacity: newRoomCapacity,
+      });
+      setNewRoomNumber("");
+      await handleJoin(created.id);
+    } catch {
+      setError("Could not create the room. The number may already be taken.");
+      setCreating(false);
     }
   };
 
@@ -282,6 +335,26 @@ export function OnboardingPage() {
                 </button>
               ))}
             </div>
+            <div className="onboarding-inline-form">
+              <input
+                type="text"
+                className="retro-input"
+                placeholder="New module name"
+                maxLength={50}
+                value={newModuleName}
+                onChange={(e) => {
+                  setNewModuleName(e.target.value);
+                }}
+              />
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                disabled={newModuleName.trim().length === 0 || creating}
+                onClick={() => void handleCreateModule()}
+              >
+                {creating ? "Creating…" : "Create module"}
+              </button>
+            </div>
           </section>
         ) : null}
 
@@ -323,6 +396,41 @@ export function OnboardingPage() {
                   </button>
                 );
               })}
+            </div>
+            <div className="onboarding-inline-form">
+              <input
+                type="text"
+                className="retro-input"
+                placeholder="New room number"
+                maxLength={20}
+                value={newRoomNumber}
+                onChange={(e) => {
+                  setNewRoomNumber(e.target.value);
+                }}
+              />
+              <select
+                className="retro-input"
+                value={newRoomCapacity}
+                onChange={(e) => {
+                  setNewRoomCapacity(Number(e.target.value));
+                }}
+              >
+                {[1, 2, 3, 4].map((capacity) => (
+                  <option key={capacity} value={capacity}>
+                    {capacity} {capacity === 1 ? "person" : "people"}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                disabled={
+                  newRoomNumber.trim().length === 0 || creating || saving
+                }
+                onClick={() => void handleCreateRoom()}
+              >
+                {creating ? "Creating…" : "Create & join"}
+              </button>
             </div>
           </section>
         ) : null}
