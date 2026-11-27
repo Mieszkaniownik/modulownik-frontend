@@ -1,6 +1,4 @@
-/* ================================================
-   LAYOUT - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .layout {
   min-height: 100vh;
@@ -15,14 +13,12 @@
   padding-bottom: var(--space-3xl);
 }
 
-/* Page Container */
 .page-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--space-lg);
 }
 
-/* Page Header */
 .page-header {
   margin-bottom: var(--space-2xl);
   padding-bottom: var(--space-xl);
@@ -49,7 +45,6 @@
   margin: 0;
 }
 
-/* Section Titles */
 .section-title {
   display: flex;
   align-items: center;
@@ -64,7 +59,6 @@
   color: var(--robin-egg-blue);
 }
 
-/* Content Sections */
 .content-section {
   background: white;
   border: 3px solid var(--coffee);
@@ -74,7 +68,6 @@
   margin-bottom: var(--space-xl);
 }
 
-/* Two Column Layout */
 .two-column {
   display: grid;
   grid-template-columns: 1fr 350px;
@@ -91,7 +84,6 @@
   height: fit-content;
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
   .two-column {
     grid-template-columns: 1fr;

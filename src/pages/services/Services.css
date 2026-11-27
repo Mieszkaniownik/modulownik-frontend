@@ -132,7 +132,6 @@
   color: var(--saffron);
 }
 
-/* Service Modal */
 .service-modal-overlay {
   position: fixed;
   inset: 0;

@@ -41,7 +41,6 @@ export function PostsPage() {
 
   const observer = useRef<IntersectionObserver | null>(null);
 
-  // Fetch posts with pagination
   const fetchPosts = useCallback(
     async (isRefresh = false) => {
       if (isRefresh) {
@@ -77,13 +76,11 @@ export function PostsPage() {
     [cursor, selectedType],
   );
 
-  // Initial load and filter change
   useEffect(() => {
     void fetchPosts(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedType]);
 
-  // Infinite scroll observer
   const lastPostRef = useCallback(
     (node: HTMLElement | null) => {
       if (isLoading || isLoadingMore) {

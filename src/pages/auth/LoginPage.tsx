@@ -21,8 +21,10 @@ export function LoginPage() {
     try {
       await login(formData.email, formData.password);
       void navigate("/");
-    } catch {
-      setError("Invalid email or password");
+    } catch (error_) {
+      const data = (error_ as { response?: { data?: { message?: string } } })
+        .response?.data;
+      setError(data?.message ?? "Invalid email or password");
     }
   };
 
@@ -117,6 +119,9 @@ export function LoginPage() {
               <p>
                 Don&apos;t have an account?{" "}
                 <Link to="/register">Create one</Link>
+              </p>
+              <p>
+                <Link to="/forgot-password">Forgot password?</Link>
               </p>
             </div>
           </div>

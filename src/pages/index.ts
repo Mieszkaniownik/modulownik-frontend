@@ -1,4 +1,10 @@
-export { LoginPage, RegisterPage } from "./auth";
+export {
+  LoginPage,
+  RegisterPage,
+  VerifyEmailPage,
+  ForgotPasswordPage,
+  ResetPasswordPage,
+} from "./auth";
 export { DashboardPage } from "./dashboard";
 export { PostsPage, PostDetailPage } from "./posts";
 export { EventsPage, EventDetailPage } from "./events";
@@ -10,7 +16,6 @@ export { NotificationsPage } from "./notifications";
 export { SettingsPage } from "./settings";
 export { ModuleSpacePage } from "./module-space";
 
-// Community Modules
 export { ServicesPage } from "./services";
 export { FoodSharingPage } from "./food-sharing";
 export { IssuesPage } from "./issues";

@@ -8,6 +8,7 @@ import {
   EventDetailPage,
   EventsPage,
   FoodSharingPage,
+  ForgotPasswordPage,
   GroupsPage,
   IssuesPage,
   LeaderboardPage,
@@ -20,14 +21,15 @@ import {
   PostsPage,
   ProfilePage,
   RegisterPage,
+  ResetPasswordPage,
   ReviewsPage,
   ServicesPage,
   SettingsPage,
+  VerifyEmailPage,
 } from "./pages";
 import { useAuthStore } from "./stores";
 import "./styles/atomic.css";
 
-// Protected Route Component
 function ProtectedRoute({
   children,
 }: {
@@ -56,7 +58,6 @@ function ProtectedRoute({
   return children;
 }
 
-// Auth Route - redirects to dashboard if already logged in
 function AuthRoute({
   children,
 }: {
@@ -103,6 +104,30 @@ function App() {
           element={
             <AuthRoute>
               <RegisterPage />
+            </AuthRoute>
+          }
+        />
+        <Route
+          path="/verify-email"
+          element={
+            <AuthRoute>
+              <VerifyEmailPage />
+            </AuthRoute>
+          }
+        />
+        <Route
+          path="/forgot-password"
+          element={
+            <AuthRoute>
+              <ForgotPasswordPage />
+            </AuthRoute>
+          }
+        />
+        <Route
+          path="/reset-password"
+          element={
+            <AuthRoute>
+              <ResetPasswordPage />
             </AuthRoute>
           }
         />

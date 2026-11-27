@@ -1,5 +1,3 @@
-// API Types matching backend DTOs
-
 export interface User {
   id: string;
   email: string;
@@ -37,7 +35,6 @@ export interface AuthResponse {
   user?: User;
 }
 
-// Location Types
 export interface Campus {
   id: string;
   name: string;
@@ -89,7 +86,6 @@ export interface Room {
   updatedAt: string;
 }
 
-// Post Types
 export type PostType =
   | "ANNOUNCEMENT"
   | "NOTICE"
@@ -163,7 +159,6 @@ export interface Reaction {
   createdAt: string;
 }
 
-// Event Types
 export type EventScope = "CAMPUS" | "DORM" | "FLOOR" | "MODULE";
 export type EventCategory =
   | "PARTY"
@@ -229,7 +224,6 @@ export interface CreateEventDto {
   moduleId?: string;
 }
 
-// Marketplace Types
 export type ItemCondition = "NEW" | "LIKE_NEW" | "GOOD" | "FAIR" | "POOR";
 export type ItemCategory =
   | "ELECTRONICS"
@@ -276,7 +270,6 @@ export interface CreateMarketItemDto {
   status?: ItemStatus;
 }
 
-// Leaderboard Types
 export interface LeaderboardEntry {
   rank: number;
   userId: string;
@@ -304,7 +297,6 @@ export interface PointLog {
   createdAt: string;
 }
 
-// Chat Types
 export interface ChatRoom {
   id: string;
   name?: string;
@@ -334,7 +326,6 @@ export interface Message {
   sender?: User;
 }
 
-// Query Types
 export interface FeedQueryDto {
   scope?: PostScope;
   campusId?: string;
@@ -379,7 +370,6 @@ export interface PaginatedResponse<T> {
   totalPages: number;
 }
 
-// Notification Types
 export type NotificationType =
   | "NEW_COMMENT"
   | "NEW_REACTION"
@@ -401,9 +391,6 @@ export interface Notification {
   createdAt: string;
 }
 
-// ==================== MODULE SPACE TYPES ====================
-
-// Chores Types
 export type ChoreFrequency =
   | "DAILY"
   | "WEEKLY"
@@ -517,7 +504,6 @@ export interface ChoreQueryDto {
   isActive?: boolean;
 }
 
-// Shopping Types
 export interface ShoppingList {
   id: string;
   moduleId: string;
@@ -630,7 +616,6 @@ export interface ShoppingListQueryDto {
   isActive?: boolean;
 }
 
-// Finance Types
 export type ExpenseCategory =
   | "RENT"
   | "UTILITIES"
@@ -790,7 +775,6 @@ export interface SettlementSuggestion {
   toUser?: User;
 }
 
-// Invoice Types
 export type InvoiceStatus =
   | "DRAFT"
   | "SENT"
@@ -902,9 +886,6 @@ export interface GenerateInvoiceFromExpensesDto {
   dueDate?: string;
 }
 
-// ==================== COMMUNITY MODULES ====================
-
-// Services Module Types
 export type ServiceCategory =
   | "TUTORING"
   | "REPAIR"
@@ -1007,7 +988,6 @@ export interface ServiceListingQueryDto {
   limit?: number;
 }
 
-// Food Sharing Module Types
 export type FoodCategory =
   | "PREPARED"
   | "FRESH"
@@ -1063,7 +1043,6 @@ export interface SharedFoodQueryDto {
   limit?: number;
 }
 
-// Issues Module Types
 export type IssueCategory =
   | "MAINTENANCE"
   | "NOISE"
@@ -1138,7 +1117,6 @@ export interface IssueQueryDto {
   limit?: number;
 }
 
-// Reviews Module Types
 export type ReviewTargetType = "CAMPUS" | "DORM" | "FLOOR" | "MODULE";
 
 export interface LocationReview {
@@ -1195,7 +1173,6 @@ export interface ReviewQueryDto {
   limit?: number;
 }
 
-// Groups Module Types
 export type GroupCategory =
   | "SOCIAL"
   | "STUDY"
@@ -1310,7 +1287,6 @@ export interface GroupQueryDto {
   limit?: number;
 }
 
-// Alerts Module Types
 export type AlertType =
   | "TICKET_CHECK"
   | "PARKING_CHECK"

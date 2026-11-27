@@ -198,7 +198,6 @@
   font-weight: bold;
 }
 
-/* Wishes */
 .wishes-list {
   display: flex;
   flex-direction: column;
@@ -268,7 +267,6 @@
   color: var(--coffee);
 }
 
-/* Modal */
 .review-modal-overlay {
   position: fixed;
   inset: 0;

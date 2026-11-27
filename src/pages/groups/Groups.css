@@ -163,7 +163,6 @@
   gap: var(--space-xs);
 }
 
-/* Group Detail Modal */
 .group-modal-overlay {
   position: fixed;
   inset: 0;
@@ -291,7 +290,6 @@
   cursor: pointer;
 }
 
-/* Messages */
 .messages-container {
   display: flex;
   flex-direction: column;
@@ -349,7 +347,6 @@
   font-family: var(--font-body);
 }
 
-/* Members */
 .members-list {
   display: flex;
   flex-direction: column;
@@ -396,7 +393,6 @@
   background: var(--saffron);
 }
 
-/* Events */
 .events-list {
   display: flex;
   flex-direction: column;

@@ -1,16 +1,5 @@
-/* ================================================
-   MODULOWNIK - RETRO ATOMIC AGE DESIGN SYSTEM
-   Color Palette:
-   - Coffee: #804D37
-   - Robin Egg Blue: #43C6C3
-   - Floral White: #F5F4ED
-   - Saffron: #F2C749
-   - Tomato: #F75A33
-   ================================================ */
 
-/* This file provides additional atomic-age styled components */
 
-/* Retro Card Variants */
 .retro-card {
   background: white;
   border: 3px solid var(--coffee);
@@ -52,7 +41,6 @@
   box-shadow: 9px 9px 0 var(--tomato-dark);
 }
 
-/* Starburst Badge */
 .starburst-badge {
   position: relative;
   display: inline-flex;
@@ -89,7 +77,6 @@
   z-index: 1;
 }
 
-/* Atomic Orbit Decoration */
 .atomic-orbit {
   position: relative;
   width: 100px;
@@ -135,7 +122,6 @@
   transform: translate(-50%, -50%) rotate(120deg);
 }
 
-/* Retro Input Group */
 .retro-input-group {
   position: relative;
   margin-bottom: var(--space-lg);
@@ -173,7 +159,6 @@
   box-shadow: 4px 4px 0 var(--robin-egg-dark);
 }
 
-/* Retro Tabs */
 .retro-tabs {
   display: flex;
   gap: var(--space-xs);
@@ -207,7 +192,6 @@
   box-shadow: 2px 2px 0 var(--robin-egg-dark);
 }
 
-/* Retro Progress Bar */
 .retro-progress {
   height: 24px;
   background: var(--floral-white-dark);
@@ -240,7 +224,6 @@
   color: var(--coffee);
 }
 
-/* Zigzag Divider */
 .zigzag-divider {
   height: 20px;
   background:
@@ -252,7 +235,6 @@
   background-color: var(--coffee);
 }
 
-/* Retro Alert */
 .retro-alert {
   padding: var(--space-md) var(--space-lg);
   border: 3px solid;
@@ -287,7 +269,6 @@
   color: var(--tomato-dark);
 }
 
-/* Checkerboard Pattern */
 .checkerboard {
   background-image:
     linear-gradient(45deg, var(--coffee-light) 25%, transparent 25%),
@@ -303,7 +284,6 @@
   opacity: 0.1;
 }
 
-/* Tooltip */
 .retro-tooltip {
   position: relative;
 }
@@ -332,7 +312,6 @@
   bottom: calc(100% + 8px);
 }
 
-/* Utility Classes */
 .text-coffee {
   color: var(--coffee);
 }
