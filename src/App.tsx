@@ -1,33 +1,84 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 
 import { Layout } from "./components/layout";
 import {
+  AdminPage,
   AlertsPage,
   ChatPage,
   DashboardPage,
   EventDetailPage,
   EventsPage,
   FoodSharingPage,
+  ForgotPasswordPage,
   GroupsPage,
   IssuesPage,
+  LandingPage,
   LeaderboardPage,
   LoginPage,
   MarketItemDetailPage,
   MarketplacePage,
   ModuleSpacePage,
   NotificationsPage,
+  OnboardingPage,
   PostDetailPage,
   PostsPage,
+  PrivacyPage,
   ProfilePage,
   RegisterPage,
+  ResetPasswordPage,
   ReviewsPage,
   ServicesPage,
   SettingsPage,
+  TermsPage,
+  VerifyEmailPage,
 } from "./pages";
 import { useAuthStore } from "./stores";
 import "./styles/atomic.css";
 
-function ProtectedRoute({
+function LoadingScreen(): React.ReactNode {
+  return (
+    <div className="loading-screen">
+      <div className="atomic-spinner">
+        <div className="nucleus"></div>
+        <div className="electron e1"></div>
+        <div className="electron e2"></div>
+        <div className="electron e3"></div>
+      </div>
+      <p>Powering up...</p>
+    </div>
+  );
+}
+
+function RootGate(): React.ReactNode {
+  const { isAuthenticated, isLoading, user } = useAuthStore();
+  const location = useLocation();
+
+  if (isLoading) {
+    return <LoadingScreen />;
+  }
+
+  if (!isAuthenticated) {
+    if (location.pathname !== "/") {
+      return <Navigate to="/" replace />;
+    }
+    return <LandingPage />;
+  }
+
+  if (user !== null && user.roomId == null && !user.isAdmin) {
+    return <Navigate to="/onboarding" replace />;
+  }
+
+  return <Layout />;
+}
+
+function OnboardingRoute({
   children,
 }: {
   children: React.ReactNode;
@@ -35,17 +86,7 @@ function ProtectedRoute({
   const { isAuthenticated, isLoading } = useAuthStore();
 
   if (isLoading) {
-    return (
-      <div className="loading-screen">
-        <div className="atomic-spinner">
-          <div className="nucleus"></div>
-          <div className="electron e1"></div>
-          <div className="electron e2"></div>
-          <div className="electron e3"></div>
-        </div>
-        <p>Powering up...</p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (!isAuthenticated) {
@@ -63,17 +104,7 @@ function AuthRoute({
   const { isAuthenticated, isLoading } = useAuthStore();
 
   if (isLoading) {
-    return (
-      <div className="loading-screen">
-        <div className="atomic-spinner">
-          <div className="nucleus"></div>
-          <div className="electron e1"></div>
-          <div className="electron e2"></div>
-          <div className="electron e3"></div>
-        </div>
-        <p>Powering up...</p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (isAuthenticated) {
@@ -83,10 +114,32 @@ function AuthRoute({
   return children;
 }
 
+function AdminRoute({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.ReactNode {
+  const user = useAuthStore((state) => state.user);
+  if (!user?.isAdmin) {
+    return <Navigate to="/" replace />;
+  }
+  return children;
+}
+
 function App() {
+  const initialize = useAuthStore((state) => state.initialize);
+
+  useEffect(() => {
+    void initialize();
+  }, [initialize]);
+
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public legal pages */}
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+
         {/* Auth Routes */}
         <Route
           path="/login"
@@ -104,16 +157,43 @@ function App() {
             </AuthRoute>
           }
         />
-
-        {/* Protected Routes with Layout */}
         <Route
-          path="/"
+          path="/verify-email"
           element={
-            <ProtectedRoute>
-              <Layout />
-            </ProtectedRoute>
+            <AuthRoute>
+              <VerifyEmailPage />
+            </AuthRoute>
           }
-        >
+        />
+        <Route
+          path="/forgot-password"
+          element={
+            <AuthRoute>
+              <ForgotPasswordPage />
+            </AuthRoute>
+          }
+        />
+        <Route
+          path="/reset-password"
+          element={
+            <AuthRoute>
+              <ResetPasswordPage />
+            </AuthRoute>
+          }
+        />
+
+        {/* Onboarding (authenticated, but no room required) */}
+        <Route
+          path="/onboarding"
+          element={
+            <OnboardingRoute>
+              <OnboardingPage />
+            </OnboardingRoute>
+          }
+        />
+
+        {/* App shell: landing for visitors, full app for members */}
+        <Route path="/" element={<RootGate />}>
           <Route index element={<DashboardPage />} />
           <Route path="posts" element={<PostsPage />} />
           <Route path="posts/:id" element={<PostDetailPage />} />
@@ -127,6 +207,14 @@ function App() {
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="module-space" element={<ModuleSpacePage />} />
+          <Route
+            path="admin"
+            element={
+              <AdminRoute>
+                <AdminPage />
+              </AdminRoute>
+            }
+          />
 
           {/* Community Module Routes */}
           <Route path="services" element={<ServicesPage />} />

@@ -1,12 +1,11 @@
 import { Eye, EyeOff, UserPlus } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import { useAuthStore } from "../../stores";
 import "./Auth.css";
 
 export function RegisterPage() {
-  const navigate = useNavigate();
   const { register, isLoading } = useAuthStore();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
@@ -18,6 +17,7 @@ export function RegisterPage() {
   });
   const [validationError, setValidationError] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [registered, setRegistered] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,11 +41,37 @@ export function RegisterPage() {
         firstName: formData.firstName,
         lastName: formData.lastName,
       });
-      void navigate("/");
+      setRegistered(true);
     } catch {
       setError("Registration failed. Please try again.");
     }
   };
+
+  if (registered) {
+    return (
+      <div className="auth-page">
+        <div className="auth-container">
+          <div className="auth-form-container">
+            <div className="auth-form-wrapper">
+              <div className="auth-header">
+                <h1>Check your inbox</h1>
+                <p>
+                  We sent a verification link to{" "}
+                  <strong>{formData.email}</strong>. Click it to activate your
+                  account.
+                </p>
+              </div>
+              <div className="auth-footer">
+                <p>
+                  <Link to="/login">Back to login</Link>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="auth-page">

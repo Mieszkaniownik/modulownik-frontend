@@ -109,13 +109,157 @@ export const authApi = {
     return response.data;
   },
 
-  register: async (data: RegisterDto): Promise<AuthResponse> => {
+  register: async (data: RegisterDto): Promise<{ message: string }> => {
     const response = await api.post("/auth/register", data);
+    return response.data;
+  },
+
+  verifyEmail: async (token: string): Promise<AuthResponse> => {
+    const response = await api.post("/auth/verify-email", { token });
+    return response.data;
+  },
+
+  resendVerification: async (email: string): Promise<{ message: string }> => {
+    const response = await api.post("/auth/resend-verification", { email });
+    return response.data;
+  },
+
+  forgotPassword: async (email: string): Promise<{ message: string }> => {
+    const response = await api.post("/auth/forgot-password", { email });
+    return response.data;
+  },
+
+  resetPassword: async (
+    token: string,
+    password: string,
+  ): Promise<{ message: string }> => {
+    const response = await api.post("/auth/reset-password", {
+      token,
+      password,
+    });
     return response.data;
   },
 
   getMe: async (): Promise<User> => {
     const response = await api.get("/auth/me");
+    return response.data;
+  },
+};
+
+export const accountApi = {
+  exportData: async (): Promise<unknown> => {
+    const response = await api.get("/account/export");
+    return response.data;
+  },
+
+  deleteAccount: async (): Promise<void> => {
+    await api.delete("/account");
+  },
+};
+
+export interface AdminStats {
+  users: number;
+  posts: number;
+  marketItems: number;
+  pendingReports: number;
+}
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  nickname?: string | null;
+  isAdmin: boolean;
+  isBanned: boolean;
+  isVerified: boolean;
+  createdAt: string;
+}
+
+export interface AdminReport {
+  id: string;
+  reason: string;
+  description?: string | null;
+  status: string;
+  createdAt: string;
+  author?: AdminUser;
+  reportedUser?: AdminUser | null;
+  post?: { id: string; title?: string; content?: string } | null;
+}
+
+export const adminApi = {
+  getStats: async (): Promise<AdminStats> => {
+    const response = await api.get("/admin/stats");
+    return response.data;
+  },
+
+  listUsers: async (
+    search?: string,
+  ): Promise<{ items: AdminUser[]; total: number }> => {
+    const response = await api.get("/admin/users", { params: { search } });
+    return response.data;
+  },
+
+  setBan: async (userId: string, banned: boolean): Promise<AdminUser> => {
+    const response = await api.patch(`/admin/users/${userId}/ban`, { banned });
+    return response.data;
+  },
+
+  listReports: async (status?: string): Promise<AdminReport[]> => {
+    const response = await api.get("/admin/reports", { params: { status } });
+    return response.data;
+  },
+
+  updateReport: async (id: string, status: string): Promise<unknown> => {
+    const response = await api.patch(`/admin/reports/${id}`, { status });
+    return response.data;
+  },
+
+  deletePost: async (id: string): Promise<void> => {
+    await api.delete(`/admin/posts/${id}`);
+  },
+
+  deleteComment: async (id: string): Promise<void> => {
+    await api.delete(`/admin/comments/${id}`);
+  },
+
+  deleteMarketItem: async (id: string): Promise<void> => {
+    await api.delete(`/admin/market-items/${id}`);
+  },
+};
+
+export const reportsApi = {
+  create: async (data: {
+    reason: string;
+    description?: string;
+    reportedUserId?: string;
+    postId?: string;
+  }): Promise<unknown> => {
+    const response = await api.post("/reports", data);
+    return response.data;
+  },
+};
+
+export const blocksApi = {
+  list: async (): Promise<
+    {
+      id: string;
+      firstName: string;
+      lastName: string;
+      nickname?: string | null;
+    }[]
+  > => {
+    const response = await api.get("/blocks");
+    return response.data;
+  },
+
+  block: async (userId: string): Promise<unknown> => {
+    const response = await api.post(`/blocks/${userId}`);
+    return response.data;
+  },
+
+  unblock: async (userId: string): Promise<unknown> => {
+    const response = await api.delete(`/blocks/${userId}`);
     return response.data;
   },
 };
@@ -217,6 +361,16 @@ export const locationsApi = {
 
   getRooms: async (moduleId: string): Promise<Room[]> => {
     const response = await api.get(`/locations/modules/${moduleId}/rooms`);
+    return response.data;
+  },
+
+  getHierarchy: async (): Promise<import("../types").HierarchyCampus[]> => {
+    const response = await api.get("/locations/hierarchy");
+    return response.data;
+  },
+
+  assignMyRoom: async (roomId: string): Promise<User> => {
+    const response = await api.patch("/locations/my-room", { roomId });
     return response.data;
   },
 };

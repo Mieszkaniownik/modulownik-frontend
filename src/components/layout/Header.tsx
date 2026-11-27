@@ -12,6 +12,7 @@ import {
   MessageSquare,
   Moon,
   Settings,
+  Shield,
   ShoppingBag,
   Star,
   Sun,
@@ -82,6 +83,9 @@ export function Header() {
     { path: "/marketplace", label: "Catalogue", icon: ShoppingBag },
     { path: "/module-space", label: "Module", icon: Users },
     { path: "/leaderboard", label: "Rankings", icon: Trophy },
+    ...(user?.isAdmin
+      ? [{ path: "/admin", label: "Moderation", icon: Shield }]
+      : []),
   ];
 
   const communityItems = [

@@ -1,6 +1,7 @@
 import {
   Bell,
   ChevronRight,
+  Download,
   Eye,
   LogOut,
   Moon,
@@ -10,11 +11,14 @@ import {
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
+import { accountApi } from "../../api";
 import { useAuthStore, useThemeStore } from "../../stores";
 import "./Settings.css";
 
 export function SettingsPage() {
+  const navigate = useNavigate();
   const { logout } = useAuthStore();
   const { theme, setTheme } = useThemeStore();
   const [settings, setSettings] = useState({
@@ -24,6 +28,9 @@ export function SettingsPage() {
     showRoom: true,
   });
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [accountError, setAccountError] = useState<string | null>(null);
 
   const handleToggle = (key: keyof typeof settings) => {
     setSettings((previous) => ({
@@ -32,10 +39,40 @@ export function SettingsPage() {
     }));
   };
 
-  const handleDeleteAccount = () => {
-    // eslint-disable-next-line no-alert
-    alert("Account deletion would be implemented here");
-    setShowDeleteConfirm(false);
+  const handleExport = async () => {
+    setExporting(true);
+    setAccountError(null);
+    try {
+      const data = await accountApi.exportData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `modulownik-export-${new Date()
+        .toISOString()
+        .slice(0, 10)}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setAccountError("Could not export your data. Please try again.");
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    setDeleting(true);
+    setAccountError(null);
+    try {
+      await accountApi.deleteAccount();
+      logout();
+      void navigate("/");
+    } catch {
+      setAccountError("Could not delete your account. Please try again.");
+      setDeleting(false);
+    }
   };
 
   return (
@@ -177,6 +214,23 @@ export function SettingsPage() {
               Account
             </h2>
             <div className="settings-list">
+              <button
+                className="setting-item clickable"
+                onClick={() => void handleExport()}
+                disabled={exporting}
+              >
+                <div className="setting-info">
+                  <span className="setting-label">
+                    <Download size={18} />
+                    {exporting ? "Preparing export…" : "Export My Data"}
+                  </span>
+                  <span className="setting-description">
+                    Download a copy of your profile, posts, messages and files
+                    as JSON
+                  </span>
+                </div>
+                <ChevronRight size={20} />
+              </button>
               <button className="setting-item clickable" onClick={logout}>
                 <div className="setting-info">
                   <span className="setting-label">
@@ -245,17 +299,25 @@ export function SettingsPage() {
               This action cannot be undone. All your data, posts, and history
               will be permanently deleted.
             </p>
+            {accountError ? (
+              <p className="delete-error">{accountError}</p>
+            ) : null}
             <div className="modal-actions">
               <button
                 className="btn btn-secondary"
                 onClick={() => {
                   setShowDeleteConfirm(false);
                 }}
+                disabled={deleting}
               >
                 Cancel
               </button>
-              <button className="btn btn-danger" onClick={handleDeleteAccount}>
-                Delete Account
+              <button
+                className="btn btn-danger"
+                onClick={() => void handleDeleteAccount()}
+                disabled={deleting}
+              >
+                {deleting ? "Deleting…" : "Delete Account"}
               </button>
             </div>
           </div>

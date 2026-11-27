@@ -11,6 +11,8 @@ interface AuthState {
   isAuthenticated: boolean;
 
   login: (email: string, password: string) => Promise<void>;
+  loginWithToken: (token: string) => Promise<void>;
+  initialize: () => Promise<void>;
   register: (data: {
     email: string;
     password: string;
@@ -28,8 +30,22 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       user: null,
       token: null,
-      isLoading: false,
+      isLoading: true,
       isAuthenticated: false,
+
+      initialize: async () => {
+        const token = get().token ?? localStorage.getItem("access_token");
+        if (!token) {
+          set({ isLoading: false });
+          return;
+        }
+        set({ token, isLoading: true });
+        try {
+          await get().fetchUser();
+        } finally {
+          set({ isLoading: false });
+        }
+      },
 
       login: async (email: string, password: string) => {
         set({ isLoading: true });
@@ -48,17 +64,17 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
+      loginWithToken: async (token: string) => {
+        localStorage.setItem("access_token", token);
+        set({ token, isAuthenticated: true });
+        await get().fetchUser();
+      },
+
       register: async (data) => {
         set({ isLoading: true });
         try {
-          const response = await authApi.register(data);
-          localStorage.setItem("access_token", response.token);
-          set({
-            token: response.token,
-            isAuthenticated: true,
-            isLoading: false,
-          });
-          await get().fetchUser();
+          await authApi.register(data);
+          set({ isLoading: false });
         } catch (error) {
           set({ isLoading: false });
           throw error;

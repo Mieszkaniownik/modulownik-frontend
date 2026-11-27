@@ -227,6 +227,13 @@
   line-height: 1.5;
 }
 
+.delete-modal p.delete-error {
+  color: var(--color-tomato);
+  font-weight: 600;
+  opacity: 1;
+  margin-top: -0.75rem;
+}
+
 .modal-actions {
   display: flex;
   gap: 1rem;
