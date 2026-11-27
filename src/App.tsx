@@ -1,5 +1,11 @@
 import { useEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 
 import { Layout } from "./components/layout";
 import {
@@ -12,6 +18,7 @@ import {
   ForgotPasswordPage,
   GroupsPage,
   IssuesPage,
+  LandingPage,
   LeaderboardPage,
   LoginPage,
   MarketItemDetailPage,
@@ -21,12 +28,14 @@ import {
   OnboardingPage,
   PostDetailPage,
   PostsPage,
+  PrivacyPage,
   ProfilePage,
   RegisterPage,
   ResetPasswordPage,
   ReviewsPage,
   ServicesPage,
   SettingsPage,
+  TermsPage,
   VerifyEmailPage,
 } from "./pages";
 import { useAuthStore } from "./stores";
@@ -46,26 +55,26 @@ function LoadingScreen(): React.ReactNode {
   );
 }
 
-function ProtectedRoute({
-  children,
-}: {
-  children: React.ReactNode;
-}): React.ReactNode {
+function RootGate(): React.ReactNode {
   const { isAuthenticated, isLoading, user } = useAuthStore();
+  const location = useLocation();
 
   if (isLoading) {
     return <LoadingScreen />;
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    if (location.pathname !== "/") {
+      return <Navigate to="/" replace />;
+    }
+    return <LandingPage />;
   }
 
   if (user !== null && user.roomId == null) {
     return <Navigate to="/onboarding" replace />;
   }
 
-  return children;
+  return <Layout />;
 }
 
 function OnboardingRoute({
@@ -114,6 +123,10 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public legal pages */}
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+
         {/* Auth Routes */}
         <Route
           path="/login"
@@ -166,15 +179,8 @@ function App() {
           }
         />
 
-        {/* Protected Routes with Layout */}
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <Layout />
-            </ProtectedRoute>
-          }
-        >
+        {/* App shell: landing for visitors, full app for members */}
+        <Route path="/" element={<RootGate />}>
           <Route index element={<DashboardPage />} />
           <Route path="posts" element={<PostsPage />} />
           <Route path="posts/:id" element={<PostDetailPage />} />
