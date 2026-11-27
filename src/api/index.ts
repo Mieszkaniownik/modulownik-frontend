@@ -146,6 +146,17 @@ export const authApi = {
   },
 };
 
+export const accountApi = {
+  exportData: async (): Promise<unknown> => {
+    const response = await api.get("/account/export");
+    return response.data;
+  },
+
+  deleteAccount: async (): Promise<void> => {
+    await api.delete("/account");
+  },
+};
+
 export interface UploadResponse {
   filename: string;
   url: string;
