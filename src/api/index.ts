@@ -1,5 +1,7 @@
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports
 import axios from "axios";
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports
+import type { AxiosRequestConfig } from "axios";
 
 import type {
   AssignChoreDto,
@@ -90,15 +92,65 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+type RetryableConfig = AxiosRequestConfig & { _retry?: boolean };
+
+let refreshInFlight: Promise<string | null> | null = null;
+
+async function refreshAccessToken(): Promise<string | null> {
+  const refreshToken = localStorage.getItem("refresh_token");
+  if (!refreshToken) {
+    return null;
+  }
+  try {
+    const response = await axios.post<{
+      token: string;
+      refreshToken: string;
+    }>(`${API_BASE_URL}/auth/refresh`, { refreshToken });
+    localStorage.setItem("access_token", response.data.token);
+    localStorage.setItem("refresh_token", response.data.refreshToken);
+    return response.data.token;
+  } catch {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("refresh_token");
+    return null;
+  }
+}
+
+async function getRefreshedToken(): Promise<string | null> {
+  refreshInFlight ??= refreshAccessToken().finally(() => {
+    refreshInFlight = null;
+  });
+  return refreshInFlight;
+}
+
+const AUTH_ENDPOINT =
+  /\/auth\/(login|register|refresh|logout|verify-email|forgot-password|reset-password|resend-verification)/;
+
 api.interceptors.response.use(
   (response) => response,
-  (error: unknown) => {
+  async (error: unknown) => {
+    const axiosError = error as {
+      config?: RetryableConfig;
+      response?: { status?: number };
+    };
+    const original = axiosError.config;
+    const status = axiosError.response?.status;
+    const url = original?.url ?? "";
+
     if (
-      (error as { response?: { status?: number } }).response?.status === 401
+      status === 401 &&
+      original &&
+      !original._retry &&
+      !AUTH_ENDPOINT.test(url)
     ) {
-      localStorage.removeItem("access_token");
+      original._retry = true;
+      const newToken = await getRefreshedToken();
+      if (newToken) {
+        return api.request(original);
+      }
       window.location.href = "/login";
     }
+
     throw error;
   },
 );
@@ -143,6 +195,17 @@ export const authApi = {
   getMe: async (): Promise<User> => {
     const response = await api.get("/auth/me");
     return response.data;
+  },
+
+  logout: async (): Promise<void> => {
+    const refreshToken = localStorage.getItem("refresh_token");
+    if (!refreshToken) {
+      return;
+    }
+    try {
+      await api.post("/auth/logout", { refreshToken });
+    } catch {
+    }
   },
 };
 

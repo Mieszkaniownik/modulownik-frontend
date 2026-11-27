@@ -32,6 +32,7 @@ export interface RegisterDto {
 
 export interface AuthResponse {
   token: string;
+  refreshToken: string;
   user?: User;
 }
 

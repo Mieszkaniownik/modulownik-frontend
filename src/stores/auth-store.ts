@@ -11,7 +11,10 @@ interface AuthState {
   isAuthenticated: boolean;
 
   login: (email: string, password: string) => Promise<void>;
-  loginWithToken: (token: string) => Promise<void>;
+  loginWithTokens: (tokens: {
+    token: string;
+    refreshToken: string;
+  }) => Promise<void>;
   initialize: () => Promise<void>;
   register: (data: {
     email: string;
@@ -23,6 +26,16 @@ interface AuthState {
   logout: () => void;
   fetchUser: () => Promise<void>;
   setUser: (user: User | null) => void;
+}
+
+function persistTokens(token: string, refreshToken: string): void {
+  localStorage.setItem("access_token", token);
+  localStorage.setItem("refresh_token", refreshToken);
+}
+
+function clearTokens(): void {
+  localStorage.removeItem("access_token");
+  localStorage.removeItem("refresh_token");
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -51,7 +64,7 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true });
         try {
           const response = await authApi.login({ email, password });
-          localStorage.setItem("access_token", response.token);
+          persistTokens(response.token, response.refreshToken);
           set({
             token: response.token,
             isAuthenticated: true,
@@ -64,9 +77,9 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      loginWithToken: async (token: string) => {
-        localStorage.setItem("access_token", token);
-        set({ token, isAuthenticated: true });
+      loginWithTokens: async (tokens) => {
+        persistTokens(tokens.token, tokens.refreshToken);
+        set({ token: tokens.token, isAuthenticated: true });
         await get().fetchUser();
       },
 
@@ -82,7 +95,8 @@ export const useAuthStore = create<AuthState>()(
       },
 
       logout: () => {
-        localStorage.removeItem("access_token");
+        void authApi.logout();
+        clearTokens();
         set({
           user: null,
           token: null,
