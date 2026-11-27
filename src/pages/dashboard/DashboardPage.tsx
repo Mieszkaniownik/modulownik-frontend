@@ -139,7 +139,11 @@ export function DashboardPage() {
             )}
           </div>
           <div className="hero-visual">
-            <img src="/logo.png" alt="Modułownik" className="hero-logo" />
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="Modułownik"
+              className="hero-logo"
+            />
           </div>
         </div>
       </section>

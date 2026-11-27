@@ -76,7 +76,11 @@ export function Header() {
       <div className="header-container">
         {/* Logo */}
         <Link to="/" className="header-logo">
-          <img src="/logo.png" alt="Modułownik" className="logo-image" />
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt="Modułownik"
+            className="logo-image"
+          />
           <div className="logo-text">
             <span className="logo-main">MODUŁOWNIK</span>
           </div>

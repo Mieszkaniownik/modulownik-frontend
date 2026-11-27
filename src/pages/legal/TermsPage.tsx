@@ -9,7 +9,7 @@ export function TermsPage() {
     <div className="legal-page">
       <div className="legal-topbar">
         <Link to="/" className="legal-brand">
-          <img src="/logo.png" alt="" />
+          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
           <span>Modułownik</span>
         </Link>
       </div>
