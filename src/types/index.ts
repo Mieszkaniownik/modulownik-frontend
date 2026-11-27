@@ -86,6 +86,39 @@ export interface Room {
   updatedAt: string;
 }
 
+export interface HierarchyRoom {
+  id: string;
+  number: string;
+  capacity: number;
+  _count?: { residents: number };
+}
+
+export interface HierarchyModule {
+  id: string;
+  name: string;
+  rooms: HierarchyRoom[];
+}
+
+export interface HierarchyFloor {
+  id: string;
+  number: number;
+  modules: HierarchyModule[];
+}
+
+export interface HierarchyDorm {
+  id: string;
+  name: string;
+  address?: string;
+  floors: HierarchyFloor[];
+}
+
+export interface HierarchyCampus {
+  id: string;
+  name: string;
+  description?: string;
+  dorms: HierarchyDorm[];
+}
+
 export type PostType =
   | "ANNOUNCEMENT"
   | "NOTICE"

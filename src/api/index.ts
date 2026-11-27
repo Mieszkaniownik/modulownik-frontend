@@ -245,6 +245,16 @@ export const locationsApi = {
     const response = await api.get(`/locations/modules/${moduleId}/rooms`);
     return response.data;
   },
+
+  getHierarchy: async (): Promise<import("../types").HierarchyCampus[]> => {
+    const response = await api.get("/locations/hierarchy");
+    return response.data;
+  },
+
+  assignMyRoom: async (roomId: string): Promise<User> => {
+    const response = await api.patch("/locations/my-room", { roomId });
+    return response.data;
+  },
 };
 
 export interface PaginatedPostsResponse {

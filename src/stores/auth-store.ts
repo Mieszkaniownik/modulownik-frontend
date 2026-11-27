@@ -12,6 +12,7 @@ interface AuthState {
 
   login: (email: string, password: string) => Promise<void>;
   loginWithToken: (token: string) => Promise<void>;
+  initialize: () => Promise<void>;
   register: (data: {
     email: string;
     password: string;
@@ -29,8 +30,22 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       user: null,
       token: null,
-      isLoading: false,
+      isLoading: true,
       isAuthenticated: false,
+
+      initialize: async () => {
+        const token = get().token ?? localStorage.getItem("access_token");
+        if (!token) {
+          set({ isLoading: false });
+          return;
+        }
+        set({ token, isLoading: true });
+        try {
+          await get().fetchUser();
+        } finally {
+          set({ isLoading: false });
+        }
+      },
 
       login: async (email: string, password: string) => {
         set({ isLoading: true });

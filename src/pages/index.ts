@@ -15,6 +15,7 @@ export { ProfilePage } from "./profile";
 export { NotificationsPage } from "./notifications";
 export { SettingsPage } from "./settings";
 export { ModuleSpacePage } from "./module-space";
+export { OnboardingPage } from "./onboarding";
 
 export { ServicesPage } from "./services";
 export { FoodSharingPage } from "./food-sharing";

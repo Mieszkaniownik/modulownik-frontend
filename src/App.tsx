@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { Layout } from "./components/layout";
@@ -17,6 +18,7 @@ import {
   MarketplacePage,
   ModuleSpacePage,
   NotificationsPage,
+  OnboardingPage,
   PostDetailPage,
   PostsPage,
   ProfilePage,
@@ -30,7 +32,43 @@ import {
 import { useAuthStore } from "./stores";
 import "./styles/atomic.css";
 
+function LoadingScreen(): React.ReactNode {
+  return (
+    <div className="loading-screen">
+      <div className="atomic-spinner">
+        <div className="nucleus"></div>
+        <div className="electron e1"></div>
+        <div className="electron e2"></div>
+        <div className="electron e3"></div>
+      </div>
+      <p>Powering up...</p>
+    </div>
+  );
+}
+
 function ProtectedRoute({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.ReactNode {
+  const { isAuthenticated, isLoading, user } = useAuthStore();
+
+  if (isLoading) {
+    return <LoadingScreen />;
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user !== null && user.roomId == null) {
+    return <Navigate to="/onboarding" replace />;
+  }
+
+  return children;
+}
+
+function OnboardingRoute({
   children,
 }: {
   children: React.ReactNode;
@@ -38,17 +76,7 @@ function ProtectedRoute({
   const { isAuthenticated, isLoading } = useAuthStore();
 
   if (isLoading) {
-    return (
-      <div className="loading-screen">
-        <div className="atomic-spinner">
-          <div className="nucleus"></div>
-          <div className="electron e1"></div>
-          <div className="electron e2"></div>
-          <div className="electron e3"></div>
-        </div>
-        <p>Powering up...</p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (!isAuthenticated) {
@@ -66,17 +94,7 @@ function AuthRoute({
   const { isAuthenticated, isLoading } = useAuthStore();
 
   if (isLoading) {
-    return (
-      <div className="loading-screen">
-        <div className="atomic-spinner">
-          <div className="nucleus"></div>
-          <div className="electron e1"></div>
-          <div className="electron e2"></div>
-          <div className="electron e3"></div>
-        </div>
-        <p>Powering up...</p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (isAuthenticated) {
@@ -87,6 +105,12 @@ function AuthRoute({
 }
 
 function App() {
+  const initialize = useAuthStore((state) => state.initialize);
+
+  useEffect(() => {
+    void initialize();
+  }, [initialize]);
+
   return (
     <BrowserRouter>
       <Routes>
@@ -129,6 +153,16 @@ function App() {
             <AuthRoute>
               <ResetPasswordPage />
             </AuthRoute>
+          }
+        />
+
+        {/* Onboarding (authenticated, but no room required) */}
+        <Route
+          path="/onboarding"
+          element={
+            <OnboardingRoute>
+              <OnboardingPage />
+            </OnboardingRoute>
           }
         />
 
