@@ -62,7 +62,7 @@ export function CreateChatModal({
             u.firstName.toLowerCase().includes(query) ||
             u.lastName.toLowerCase().includes(query) ||
             u.nickname?.toLowerCase().includes(query) ||
-            u.email.toLowerCase().includes(query),
+            u.email?.toLowerCase().includes(query),
         ),
       );
     } else {
