@@ -37,7 +37,7 @@ export function LoginPage() {
             <img
               src={`${import.meta.env.BASE_URL}logo.png`}
               alt="Modułownik"
-              className="auth-logo"
+              className="auth-logo auth-logo-static"
             />
             <h2>Welcome Back!</h2>
             <p>Sign in to continue your journey with the community.</p>
