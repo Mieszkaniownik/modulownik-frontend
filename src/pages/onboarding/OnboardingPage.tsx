@@ -174,7 +174,11 @@ export function OnboardingPage() {
     <div className="onboarding-page">
       <div className="onboarding-card">
         <header className="onboarding-header">
-          <img src="/logo.png" alt="Modułownik" className="onboarding-logo" />
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt="Modułownik"
+            className="onboarding-logo"
+          />
           <h1>Where do you live?</h1>
           <p>
             {user ? `Hi ${user.firstName}! ` : ""}

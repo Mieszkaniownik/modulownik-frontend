@@ -14,17 +14,17 @@ import "./Landing.css";
 
 const screenshots = [
   {
-    src: "/screenshots/module-space.png",
+    src: `${import.meta.env.BASE_URL}screenshots/module-space.png`,
     alt: "Module space with chores, shopping and shared finances",
     label: "Your module — chores, shopping and money in one place",
   },
   {
-    src: "/screenshots/marketplace.png",
+    src: `${import.meta.env.BASE_URL}screenshots/marketplace.png`,
     alt: "Dorm marketplace with listings",
     label: "A marketplace for the dorm",
   },
   {
-    src: "/screenshots/events.png",
+    src: `${import.meta.env.BASE_URL}screenshots/events.png`,
     alt: "Dorm events feed",
     label: "Events and announcements",
   },
@@ -76,7 +76,11 @@ export function LandingPage() {
     <div className="landing">
       <header className="landing-nav">
         <Link to="/" className="landing-brand">
-          <img src="/logo.png" alt="" className="landing-brand-logo" />
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt=""
+            className="landing-brand-logo"
+          />
           <span>Modułownik</span>
         </Link>
         <nav className="landing-nav-actions">
@@ -115,7 +119,7 @@ export function LandingPage() {
           <div className="landing-preview">
             <div className="landing-shot-frame">
               <img
-                src="/screenshots/dashboard.png"
+                src={`${import.meta.env.BASE_URL}screenshots/dashboard.png`}
                 alt="The Modułownik dashboard"
               />
             </div>

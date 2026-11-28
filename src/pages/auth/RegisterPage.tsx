@@ -79,7 +79,11 @@ export function RegisterPage() {
         {/* Left Side - Decorative */}
         <div className="auth-visual">
           <div className="visual-content">
-            <img src="/logo.png" alt="Modułownik" className="auth-logo" />
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="Modułownik"
+              className="auth-logo"
+            />
             <h2>Join the Community!</h2>
             <p>Create an account and connect with your dorm neighbors.</p>
             <div className="decorative-circles">

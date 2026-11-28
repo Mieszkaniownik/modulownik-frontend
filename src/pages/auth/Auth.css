@@ -44,6 +44,10 @@
   animation: float 6s ease-in-out infinite;
 }
 
+.auth-logo-static {
+  animation: none;
+}
+
 @keyframes float {
   0%,
   100% {

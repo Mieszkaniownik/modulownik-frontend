@@ -14,7 +14,7 @@ export function Footer() {
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
               <img
-                src="/logo.png"
+                src={`${import.meta.env.BASE_URL}logo.png`}
                 alt="Modułownik"
                 className="footer-logo-img"
               />

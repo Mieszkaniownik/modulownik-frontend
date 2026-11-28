@@ -148,7 +148,10 @@ api.interceptors.response.use(
       if (newToken) {
         return api.request(original);
       }
-      window.location.href = "/login";
+      const loginPath = `${import.meta.env.BASE_URL}login`;
+      if (!window.location.pathname.endsWith("/login")) {
+        window.location.assign(loginPath);
+      }
     }
 
     throw error;

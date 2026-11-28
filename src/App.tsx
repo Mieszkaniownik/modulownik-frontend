@@ -134,7 +134,9 @@ function App() {
   }, [initialize]);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter
+      basename={import.meta.env.BASE_URL.replace(/\/+$/, "") || "/"}
+    >
       <Routes>
         {/* Public legal pages */}
         <Route path="/privacy" element={<PrivacyPage />} />
