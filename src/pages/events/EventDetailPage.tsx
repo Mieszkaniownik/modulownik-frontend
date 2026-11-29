@@ -282,17 +282,14 @@ export function EventDetailPage() {
                 {(event.organizer || event.creator)?.avatarUrl ? (
                   <img
                     src={(event.organizer || event.creator)?.avatarUrl}
-                    alt={(event.organizer || event.creator)?.firstName}
+                    alt={(event.organizer || event.creator)?.nickname}
                   />
                 ) : (
                   <User size={20} />
                 )}
               </div>
               <span className="organizer-name">
-                {(event.organizer ?? event.creator)?.nickname ??
-                  `${(event.organizer ?? event.creator)?.firstName ?? ""} ${
-                    (event.organizer ?? event.creator)?.lastName ?? ""
-                  }`}
+                {(event.organizer ?? event.creator)?.nickname}
               </span>
             </div>
           </div>
@@ -350,8 +347,6 @@ export function EventDetailPage() {
             <div className="attendees-grid">
               {event.attendees.map((attendee) => {
                 const displayUser = attendee.user || attendee;
-                const firstName = displayUser.firstName || "";
-                const lastName = displayUser.lastName || "";
                 const avatarUrl = displayUser.avatarUrl;
                 const nickname = displayUser.nickname;
 
@@ -359,16 +354,15 @@ export function EventDetailPage() {
                   <div key={attendee.id} className="attendee-card">
                     <div className="attendee-avatar">
                       {avatarUrl ? (
-                        <img src={avatarUrl} alt={firstName} />
+                        <img src={avatarUrl} alt={nickname} />
                       ) : (
                         <span>
-                          {firstName[0]}
-                          {lastName[0]}
+                          {nickname?.[0]?.toUpperCase()}
                         </span>
                       )}
                     </div>
                     <span className="attendee-name">
-                      {nickname || `${firstName} ${lastName[0]}.`}
+                      {nickname}
                     </span>
                   </div>
                 );

@@ -491,7 +491,7 @@ function AlertDetailModal({
           >
             <p>
               Reported by{" "}
-              {alert.author?.nickname || alert.author?.firstName || "Anonymous"}{" "}
+              {alert.author?.nickname || "Anonymous"}{" "}
               • {new Date(alert.createdAt).toLocaleString()}
             </p>
             {alert.expiresAt ? (

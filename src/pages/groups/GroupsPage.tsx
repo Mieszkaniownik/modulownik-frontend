@@ -540,7 +540,6 @@ function GroupDetailModal({
                       <div className="message-header">
                         <span className="message-author">
                           {message.author?.nickname ||
-                            message.author?.firstName ||
                             "User"}
                         </span>
                         <span className="message-time">
@@ -574,11 +573,10 @@ function GroupDetailModal({
                 <div key={member.id} className="member-item">
                   <div className="member-info">
                     <div className="member-avatar">
-                      {(member.user?.nickname ||
-                        member.user?.firstName)?.[0]?.toUpperCase() || "?"}
+                      {member.user?.nickname[0].toUpperCase() || "?"}
                     </div>
                     <span>
-                      {member.user?.nickname || member.user?.firstName}
+                      {member.user?.nickname}
                     </span>
                   </div>
                   <span className={`member-role ${member.role.toLowerCase()}`}>

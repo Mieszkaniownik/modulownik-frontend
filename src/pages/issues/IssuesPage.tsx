@@ -477,7 +477,6 @@ function IssueDetailModal({
                     <div className="comment-header">
                       <span className="comment-author">
                         {comment.author?.nickname ||
-                          comment.author?.firstName ||
                           "User"}
                       </span>
                       <span className="comment-date">

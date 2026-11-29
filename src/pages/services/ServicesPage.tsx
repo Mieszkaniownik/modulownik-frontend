@@ -179,8 +179,7 @@ export function ServicesPage() {
                 {listing.provider ? (
                   <div className="service-provider">
                     <div className="service-provider-avatar">
-                      {(listing.provider.user?.nickname ||
-                        listing.provider.user?.firstName)?.[0]?.toUpperCase() ||
+                      {listing.provider.user?.nickname[0].toUpperCase() ||
                         "?"}
                     </div>
                     <div className="service-rating">
@@ -391,13 +390,11 @@ function ServiceDetailModal({
                 <h3>Provider</h3>
                 <div className="service-provider">
                   <div className="service-provider-avatar">
-                    {(listing.provider.user?.nickname ||
-                      listing.provider.user?.firstName)?.[0]?.toUpperCase() ||
+                    {listing.provider.user?.nickname[0].toUpperCase() ||
                       "?"}
                   </div>
                   <span>
-                    {listing.provider.user?.nickname ||
-                      listing.provider.user?.firstName}
+                    {listing.provider.user?.nickname}
                   </span>
                   <div className="service-rating">
                     <Star size={16} fill="currentColor" />

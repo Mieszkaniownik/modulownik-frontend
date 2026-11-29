@@ -19,9 +19,7 @@ interface AuthState {
   register: (data: {
     email: string;
     password: string;
-    firstName: string;
-    lastName: string;
-    nickname?: string;
+    nickname: string;
   }) => Promise<void>;
   logout: () => void;
   fetchUser: () => Promise<void>;

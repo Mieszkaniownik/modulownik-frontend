@@ -233,9 +233,7 @@ export interface AdminStats {
 export interface AdminUser {
   id: string;
   email: string;
-  firstName: string;
-  lastName: string;
-  nickname?: string | null;
+  nickname: string;
   isAdmin: boolean;
   isBanned: boolean;
   isVerified: boolean;
@@ -318,9 +316,7 @@ export const blocksApi = {
   list: async (): Promise<
     {
       id: string;
-      firstName: string;
-      lastName: string;
-      nickname?: string | null;
+      nickname: string;
     }[]
   > => {
     const response = await api.get("/blocks");

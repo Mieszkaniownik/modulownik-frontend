@@ -54,3 +54,5 @@ npm run preview     # preview the production build
 - `nginx/default.conf` adds CSP, HSTS, `X-Content-Type-Options`,
   `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, proxies `/api/` to
   the backend, and derives the real client IP from `CF-Connecting-IP`.
+- Exposure steps (tunnel, firewall, Cloudflare Access) are documented in the
+  backend's [`docs/EXPOSURE.md`](../modulownik-backend/docs/EXPOSURE.md).

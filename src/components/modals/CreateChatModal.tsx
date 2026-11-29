@@ -59,9 +59,7 @@ export function CreateChatModal({
       setFilteredUsers(
         users.filter(
           (u) =>
-            u.firstName.toLowerCase().includes(query) ||
-            u.lastName.toLowerCase().includes(query) ||
-            u.nickname?.toLowerCase().includes(query) ||
+            u.nickname.toLowerCase().includes(query) ||
             u.email?.toLowerCase().includes(query),
         ),
       );
@@ -186,7 +184,7 @@ export function CreateChatModal({
             <div className="selected-users">
               {selectedUsers.map((user) => (
                 <span key={user.id} className="selected-user-chip">
-                  {user.firstName}
+                  {user.nickname}
                   <button
                     onClick={() => {
                       handleSelectUser(user);
@@ -225,17 +223,16 @@ export function CreateChatModal({
                 >
                   <div className="user-avatar">
                     {user.avatarUrl ? (
-                      <img src={user.avatarUrl} alt={user.firstName} />
+                      <img src={user.avatarUrl} alt={user.nickname} />
                     ) : (
                       <span>
-                        {user.firstName[0]}
-                        {user.lastName[0]}
+                        {user.nickname[0].toUpperCase()}
                       </span>
                     )}
                   </div>
                   <div className="user-info">
                     <span className="user-name">
-                      {user.firstName} {user.lastName}
+                      {user.nickname}
                     </span>
                     {user.nickname ? (
                       <span className="user-nickname">@{user.nickname}</span>

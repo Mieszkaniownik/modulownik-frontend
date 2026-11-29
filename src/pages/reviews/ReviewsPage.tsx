@@ -267,11 +267,10 @@ function ReviewCard({ review }: { review: LocationReview }) {
       <div className="review-meta">
         <div className="review-author">
           <div className="author-avatar">
-            {(review.author?.nickname ||
-              review.author?.firstName)?.[0]?.toUpperCase() || "?"}
+            {review.author?.nickname[0].toUpperCase() || "?"}
           </div>
           <span>
-            {review.author?.nickname || review.author?.firstName || "Anonymous"}
+            {review.author?.nickname || "Anonymous"}
           </span>
         </div>
         <span>{new Date(review.createdAt).toLocaleDateString()}</span>
@@ -296,7 +295,7 @@ function WishCard({
         ) : null}
         <div className="wish-meta">
           {wish.targetType} • {wish.category || "General"} • by{" "}
-          {wish.author?.nickname || wish.author?.firstName || "Anonymous"} •{" "}
+          {wish.author?.nickname || "Anonymous"} •{" "}
           {new Date(wish.createdAt).toLocaleDateString()}
         </div>
       </div>

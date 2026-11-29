@@ -1,12 +1,9 @@
 export interface User {
   id: string;
   email?: string;
-  firstName: string;
-  lastName: string;
-  nickname?: string;
+  nickname: string;
   avatarUrl?: string;
   bio?: string;
-  studentId?: string;
   faculty?: string;
   yearOfStudy?: number;
   isVerified: boolean;
@@ -25,9 +22,7 @@ export interface LoginDto {
 export interface RegisterDto {
   email: string;
   password: string;
-  firstName: string;
-  lastName: string;
-  nickname?: string;
+  nickname: string;
 }
 
 export interface AuthResponse {
@@ -236,8 +231,6 @@ export interface EventAttendee {
   userId: string;
   eventId: string;
   user?: User;
-  firstName?: string;
-  lastName?: string;
   nickname?: string;
   avatarUrl?: string;
 }
@@ -307,9 +300,7 @@ export interface CreateMarketItemDto {
 export interface LeaderboardEntry {
   rank: number;
   userId: string;
-  firstName: string;
-  lastName: string;
-  nickname?: string;
+  nickname: string;
   avatarUrl?: string;
   points: number;
 }

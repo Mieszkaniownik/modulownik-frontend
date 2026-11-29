@@ -45,7 +45,7 @@ export function OnboardingPage() {
           />
           <h1>Join your room</h1>
           <p>
-            {user ? `Hi ${user.firstName}! ` : ""}
+            {user ? `Hi ${user.nickname}! ` : ""}
             Enter the invite code for your room to connect with your module.
           </p>
         </header>

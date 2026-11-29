@@ -58,10 +58,7 @@ export function LeaderboardPage() {
   };
 
   const getDisplayName = (entry: LeaderboardEntry) => {
-    if (entry.nickname) {
-      return entry.nickname;
-    }
-    return `${entry.firstName} ${entry.lastName}`;
+    return entry.nickname;
   };
 
   return (
