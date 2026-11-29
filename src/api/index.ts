@@ -464,6 +464,33 @@ export const locationsApi = {
     return response.data;
   },
 
+  createCampus: async (data: {
+    name: string;
+    description?: string;
+  }): Promise<{ id: string; name: string }> => {
+    const response = await api.post("/locations/campuses", data);
+    return response.data;
+  },
+
+  createDorm: async (data: {
+    name: string;
+    campusId: string;
+    address?: string;
+    description?: string;
+  }): Promise<{ id: string; name: string }> => {
+    const response = await api.post("/locations/dorms", data);
+    return response.data;
+  },
+
+  createFloor: async (data: {
+    number: number;
+    dormId: string;
+    description?: string;
+  }): Promise<{ id: string; number: number }> => {
+    const response = await api.post("/locations/floors", data);
+    return response.data;
+  },
+
   createModule: async (data: {
     name: string;
     floorId: string;

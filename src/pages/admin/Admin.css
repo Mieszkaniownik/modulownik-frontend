@@ -224,3 +224,29 @@
   color: var(--text-secondary);
   padding: var(--space-lg);
 }
+
+.loc-node {
+  margin-left: var(--space-md);
+  border-left: 2px solid var(--border-color);
+  padding-left: var(--space-sm);
+}
+
+.loc-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: flex-start;
+  margin: var(--space-xs) 0;
+}
+
+.loc-form .form-input {
+  width: auto;
+  min-width: 120px;
+}
+
+.loc-error {
+  color: var(--danger, #b3261e);
+  font-size: 0.85rem;
+  margin: 2px 0;
+  flex-basis: 100%;
+}
