@@ -443,8 +443,24 @@ export const locationsApi = {
     return response.data;
   },
 
-  assignMyRoom: async (roomId: string): Promise<User> => {
-    const response = await api.patch("/locations/my-room", { roomId });
+  joinRoomByInviteCode: async (inviteCode: string): Promise<User> => {
+    const response = await api.patch("/locations/my-room", { inviteCode });
+    return response.data;
+  },
+
+  getRoomInviteCode: async (
+    roomId: string,
+  ): Promise<{ id: string; number: string; inviteCode: string }> => {
+    const response = await api.get(`/locations/rooms/${roomId}/invite-code`);
+    return response.data;
+  },
+
+  regenerateRoomInviteCode: async (
+    roomId: string,
+  ): Promise<{ id: string; number: string; inviteCode: string }> => {
+    const response = await api.post(
+      `/locations/rooms/${roomId}/invite-code/regenerate`,
+    );
     return response.data;
   },
 
@@ -785,11 +801,6 @@ export const choresApi = {
     return response.data;
   },
 
-  getCurrentAssignee: async (choreId: string): Promise<ChoreAssignment> => {
-    const response = await api.get(`/chores/${choreId}/current`);
-    return response.data;
-  },
-
   logChore: async (choreId: string, data: LogChoreDto): Promise<ChoreLog> => {
     const response = await api.post(`/chores/${choreId}/log`, data);
     return response.data;
@@ -800,22 +811,8 @@ export const choresApi = {
     return response.data;
   },
 
-  getMyChores: async (moduleId?: string): Promise<Chore[]> => {
-    const response = await api.get("/chores/my/assigned", {
-      params: { moduleId },
-    });
-    return response.data;
-  },
-
-  getMyHistory: async (moduleId?: string): Promise<ChoreLog[]> => {
-    const response = await api.get("/chores/my/history", {
-      params: { moduleId },
-    });
-    return response.data;
-  },
-
   getModuleMessages: async (moduleId: string): Promise<ModuleMessage[]> => {
-    const response = await api.get(`/chores/modules/${moduleId}/messages`);
+    const response = await api.get(`/chores/messages/module/${moduleId}`);
     return response.data;
   },
 
@@ -885,30 +882,33 @@ export const shoppingApi = {
   },
 
   markItemPurchased: async (id: string): Promise<ShoppingItem> => {
-    const response = await api.post(`/shopping/items/${id}/purchase`);
+    const response = await api.patch(`/shopping/items/${id}/toggle`);
     return response.data;
   },
 
   getRotation: async (moduleId: string): Promise<ShoppingRotation[]> => {
     const response = await api.get(`/shopping/rotation/${moduleId}`);
-    return response.data;
+    return response.data.rotations ?? [];
   },
 
   createRotation: async (
     data: CreateShoppingRotationDto,
   ): Promise<ShoppingRotation[]> => {
     const response = await api.post("/shopping/rotation", data);
-    return response.data;
+    return response.data.rotations ?? [];
   },
 
-  advanceRotation: async (moduleId: string): Promise<ShoppingRotation> => {
+  advanceRotation: async (moduleId: string): Promise<ShoppingRotation[]> => {
     const response = await api.post(`/shopping/rotation/${moduleId}/advance`);
-    return response.data;
+    return response.data.rotations ?? [];
   },
 
-  getCurrentShopper: async (moduleId: string): Promise<ShoppingRotation> => {
-    const response = await api.get(`/shopping/rotation/${moduleId}/current`);
-    return response.data;
+  getCurrentShopper: async (
+    moduleId: string,
+  ): Promise<ShoppingRotation | undefined> => {
+    const response = await api.get(`/shopping/rotation/${moduleId}`);
+    const rotations: ShoppingRotation[] = response.data.rotations ?? [];
+    return rotations.find((r) => r.isCurrentTurn);
   },
 
   createPurchase: async (
@@ -919,7 +919,7 @@ export const shoppingApi = {
   },
 
   getPurchases: async (listId: string): Promise<ShoppingPurchase[]> => {
-    const response = await api.get(`/shopping/lists/${listId}/purchases`);
+    const response = await api.get(`/shopping/purchases/list/${listId}`);
     return response.data;
   },
 };
@@ -953,13 +953,11 @@ export const financeApi = {
   },
 
   markSplitPaid: async (splitId: string): Promise<void> => {
-    await api.post(`/finance/splits/${splitId}/pay`);
+    await api.patch(`/finance/splits/${splitId}/paid`);
   },
 
   getBudgets: async (moduleId: string): Promise<Budget[]> => {
-    const response = await api.get("/finance/budgets", {
-      params: { moduleId },
-    });
+    const response = await api.get(`/finance/budgets/${moduleId}`);
     return response.data;
   },
 
@@ -978,9 +976,7 @@ export const financeApi = {
   },
 
   getSettlements: async (moduleId: string): Promise<Settlement[]> => {
-    const response = await api.get("/finance/settlements", {
-      params: { moduleId },
-    });
+    const response = await api.get(`/finance/settlements/${moduleId}`);
     return response.data;
   },
 
@@ -993,19 +989,20 @@ export const financeApi = {
     id: string,
     data: MarkSettlementPaidDto,
   ): Promise<Settlement> => {
-    const response = await api.patch(`/finance/settlements/${id}/pay`, data);
+    const response = await api.patch(`/finance/settlements/${id}/paid`, data);
     return response.data;
   },
 
   getBalances: async (query: BalanceQueryDto): Promise<UserBalance[]> => {
-    const response = await api.get("/finance/balances", { params: query });
+    const { moduleId, ...params } = query;
+    const response = await api.get(`/finance/balances/${moduleId}`, { params });
     return response.data;
   },
 
   suggestSettlements: async (
     moduleId: string,
   ): Promise<SettlementSuggestion[]> => {
-    const response = await api.get(`/finance/balances/${moduleId}/suggest`);
+    const response = await api.get(`/finance/settlements/suggest/${moduleId}`);
     return response.data;
   },
 };
@@ -1083,15 +1080,15 @@ export const invoiceApi = {
   generateFromExpenses: async (
     data: GenerateInvoiceFromExpensesDto,
   ): Promise<Invoice> => {
-    const response = await api.post("/invoices/generate", data);
+    const response = await api.post("/invoices/generate-from-expenses", data);
     return response.data;
   },
 
-  getMyInvoices: async (): Promise<{
-    sent: Invoice[];
-    received: Invoice[];
+  getMyInvoiceSummary: async (): Promise<{
+    created: { count: number; total: number; paid: number; pending: number };
+    payments: { count: number; total: number };
   }> => {
-    const response = await api.get("/invoices/my/all");
+    const response = await api.get("/invoices/summary/user");
     return response.data;
   },
 };
@@ -1129,7 +1126,7 @@ export const servicesApi = {
   },
 
   getMyProvider: async (): Promise<import("../types").ServiceProvider> => {
-    const response = await api.get("/services/provider");
+    const response = await api.get("/services/provider/me");
     return response.data;
   },
   createOrUpdateProvider: async (
@@ -1140,7 +1137,7 @@ export const servicesApi = {
   },
 
   getMyBookings: async (): Promise<import("../types").ServiceBooking[]> => {
-    const response = await api.get("/services/bookings");
+    const response = await api.get("/services/bookings/my");
     return response.data;
   },
   createBooking: async (
@@ -1163,7 +1160,8 @@ export const servicesApi = {
     rating: number,
     comment?: string,
   ): Promise<import("../types").ServiceReview> => {
-    const response = await api.post(`/services/bookings/${id}/review`, {
+    const response = await api.post("/services/reviews", {
+      bookingId: id,
       rating,
       comment,
     });
@@ -1205,7 +1203,7 @@ export const foodSharingApi = {
   cancelReservation: async (
     id: string,
   ): Promise<import("../types").SharedFood> => {
-    const response = await api.delete(`/food-sharing/${id}/reserve`);
+    const response = await api.post(`/food-sharing/${id}/cancel-reservation`);
     return response.data;
   },
   markAsTaken: async (id: string): Promise<import("../types").SharedFood> => {
@@ -1306,8 +1304,14 @@ export const reviewsApi = {
   getLocationStats: async (
     targetType: import("../types").ReviewTargetType,
     targetId: string,
-  ): Promise<{ avgRating: number; totalReviews: number }> => {
-    const response = await api.get(`/reviews/stats/${targetType}/${targetId}`);
+  ): Promise<{
+    averageRating: number | string;
+    totalReviews: number;
+    ratingDistribution: Record<number, number>;
+  }> => {
+    const response = await api.get("/reviews/stats", {
+      params: { targetType, targetId },
+    });
     return response.data;
   },
 
@@ -1324,14 +1328,10 @@ export const reviewsApi = {
     const response = await api.post("/reviews/wishes", data);
     return response.data;
   },
-  upvoteWish: async (id: string): Promise<import("../types").LocationWish> => {
-    const response = await api.post(`/reviews/wishes/${id}/upvote`);
-    return response.data;
-  },
-  removeWishUpvote: async (
+  toggleWishVote: async (
     id: string,
-  ): Promise<import("../types").LocationWish> => {
-    const response = await api.delete(`/reviews/wishes/${id}/upvote`);
+  ): Promise<{ voted: boolean; upvotes: number }> => {
+    const response = await api.post(`/reviews/wishes/${id}/vote`);
     return response.data;
   },
 };
@@ -1368,7 +1368,7 @@ export const groupsApi = {
     return response.data;
   },
   leave: async (id: string): Promise<void> => {
-    await api.delete(`/groups/${id}/leave`);
+    await api.post(`/groups/${id}/leave`);
   },
   getMyGroups: async (): Promise<import("../types").CommunityGroup[]> => {
     const response = await api.get("/groups/my");
@@ -1384,9 +1384,12 @@ export const groupsApi = {
     userId: string,
     role: import("../types").GroupRole,
   ): Promise<import("../types").GroupMember> => {
-    const response = await api.patch(`/groups/${groupId}/members/${userId}`, {
-      role,
-    });
+    const response = await api.patch(
+      `/groups/${groupId}/members/${userId}/role`,
+      {
+        role,
+      },
+    );
     return response.data;
   },
   removeMember: async (groupId: string, userId: string): Promise<void> => {
@@ -1424,11 +1427,9 @@ export const groupsApi = {
   rsvpEvent: async (
     groupId: string,
     eventId: string,
-    status: string,
   ): Promise<import("../types").GroupEventAttendee> => {
     const response = await api.post(
-      `/groups/${groupId}/events/${eventId}/rsvp`,
-      { status },
+      `/groups/${groupId}/events/${eventId}/attend`,
     );
     return response.data;
   },

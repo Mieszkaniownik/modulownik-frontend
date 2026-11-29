@@ -4,8 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { adminApi } from "../../api";
 import type { AdminReport, AdminStats, AdminUser } from "../../api";
 import "./Admin.css";
+import { RoomCodesPanel } from "./RoomCodesPanel";
 
-type Tab = "users" | "reports";
+type Tab = "users" | "reports" | "rooms";
 
 export function AdminPage() {
   const [tab, setTab] = useState<Tab>("users");
@@ -156,6 +157,15 @@ export function AdminPage() {
           >
             Reports {reports.length > 0 ? `(${String(reports.length)})` : ""}
           </button>
+          <button
+            type="button"
+            className={`admin-tab ${tab === "rooms" ? "active" : ""}`}
+            onClick={() => {
+              setTab("rooms");
+            }}
+          >
+            Room codes
+          </button>
         </div>
 
         {loading ? <p className="admin-empty">Loading…</p> : null}
@@ -211,7 +221,11 @@ export function AdminPage() {
               ) : null}
             </div>
           </section>
-        ) : (
+        ) : null}
+
+        {tab === "rooms" ? <RoomCodesPanel /> : null}
+
+        {tab === "reports" ? (
           <section className="admin-section">
             <div className="admin-table">
               {reports.map((report) => (
@@ -299,7 +313,7 @@ export function AdminPage() {
               ) : null}
             </div>
           </section>
-        )}
+        ) : null}
       </div>
     </div>
   );
