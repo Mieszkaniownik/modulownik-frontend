@@ -1,6 +1,4 @@
-/* ================================================
-   MODULE SPACE - RETRO ATOMIC STYLING
-   ================================================ */
+
 
 .module-space-page {
   padding: var(--space-lg);
@@ -12,7 +10,6 @@
   margin: 0 auto;
 }
 
-/* Header */
 .module-space-header {
   margin-bottom: var(--space-xl);
 }
@@ -44,7 +41,6 @@
   margin-top: var(--space-xs);
 }
 
-/* Module Selector */
 .module-selector {
   display: flex;
   align-items: center;
@@ -76,7 +72,6 @@
   box-shadow: 4px 4px 0 var(--robin-egg-dark);
 }
 
-/* Feature Tabs */
 .feature-tabs {
   display: flex;
   gap: var(--space-xs);
@@ -121,7 +116,6 @@
   height: 18px;
 }
 
-/* Feature Content */
 .feature-content {
   background: white;
   border: 3px solid var(--coffee);
@@ -130,7 +124,6 @@
   padding: var(--space-xl);
 }
 
-/* No Module Selected State */
 .no-module-state {
   text-align: center;
   padding: var(--space-3xl) var(--space-xl);
@@ -151,8 +144,6 @@
 .no-module-state p {
   color: var(--coffee-light);
 }
-
-/* ==================== CHORES SECTION ==================== */
 
 .chores-section {
   display: flex;
@@ -178,7 +169,6 @@
   gap: var(--space-sm);
 }
 
-/* Current Assignee Banner */
 .current-assignee-banner {
   background: linear-gradient(
     135deg,
@@ -221,7 +211,6 @@
   color: var(--coffee);
 }
 
-/* Chore Grid */
 .chores-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -297,7 +286,6 @@
   font-size: 0.8rem;
 }
 
-/* Chore Status Badges */
 .chore-status {
   display: inline-flex;
   align-items: center;
@@ -329,8 +317,6 @@
   color: white;
 }
 
-/* ==================== SHOPPING SECTION ==================== */
-
 .shopping-section {
   display: flex;
   flex-direction: column;
@@ -355,7 +341,6 @@
   gap: var(--space-sm);
 }
 
-/* Shopping Rotation Display */
 .rotation-banner {
   background: linear-gradient(
     135deg,
@@ -412,7 +397,6 @@
   font-family: var(--font-heading);
 }
 
-/* Shopping Lists */
 .shopping-lists {
   display: flex;
   flex-direction: column;
@@ -504,8 +488,6 @@
   color: var(--saffron-dark);
 }
 
-/* ==================== FINANCE SECTION ==================== */
-
 .finance-section {
   display: flex;
   flex-direction: column;
@@ -530,7 +512,6 @@
   gap: var(--space-sm);
 }
 
-/* Balance Overview */
 .balance-overview {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -577,7 +558,6 @@
   color: var(--tomato-dark);
 }
 
-/* Expenses List */
 .expenses-list {
   display: flex;
   flex-direction: column;
@@ -649,8 +629,6 @@
   text-transform: uppercase;
 }
 
-/* ==================== INVOICES SECTION ==================== */
-
 .invoices-section {
   display: flex;
   flex-direction: column;
@@ -675,7 +653,6 @@
   gap: var(--space-sm);
 }
 
-/* Invoice Stats */
 .invoice-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -715,7 +692,6 @@
   color: var(--tomato);
 }
 
-/* Invoice List */
 .invoices-list {
   display: flex;
   flex-direction: column;
@@ -803,8 +779,6 @@
   color: white;
 }
 
-/* ==================== MODULE MESSAGES ==================== */
-
 .module-messages {
   margin-top: var(--space-xl);
   padding-top: var(--space-xl);
@@ -861,7 +835,6 @@
   line-height: 1.5;
 }
 
-/* Message Input */
 .message-input-wrapper {
   display: flex;
   gap: var(--space-md);
@@ -880,8 +853,6 @@
   outline: none;
   border-color: var(--robin-egg-blue);
 }
-
-/* ==================== EMPTY STATES ==================== */
 
 .empty-state {
   text-align: center;
@@ -905,8 +876,6 @@
   margin-bottom: var(--space-lg);
 }
 
-/* ==================== LOADING STATE ==================== */
-
 .loading-state {
   display: flex;
   flex-direction: column;
@@ -920,8 +889,6 @@
   color: var(--coffee-light);
   font-family: var(--font-heading);
 }
-
-/* ==================== RESPONSIVE ==================== */
 
 @media (max-width: 768px) {
   .module-space-page {

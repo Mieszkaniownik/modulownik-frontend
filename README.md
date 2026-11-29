@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# Modułownik — frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite single-page app for **Modułownik**, a community
+platform for student dormitories. Talks to the
+[`modulownik-backend`](../modulownik-backend) API.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19, React Router 7, TanStack Query, Zustand, Axios, lucide-react
+- Vite (SWC) + TypeScript
 
-## React Compiler
+## Features
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- Public landing page → register → **email verification** → **onboarding**
+  (campus → dorm → floor → module → room).
+- Session that survives reloads (token + `initialize`), forgot/reset password.
+- The app: dashboard, feed, events, marketplace, chat, module space (chores,
+  shopping, finances), leaderboard, community modules, notifications, profile,
+  settings.
+- **Moderation**: admin panel (`/admin`) for bans and reports; report/block
+  actions on posts and marketplace listings.
+- **Account**: export all personal data as JSON and delete the account from
+  Settings.
+- Legal: privacy policy and terms.
 
-## Expanding the ESLint configuration
+## Local development
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm ci
+npm run dev      # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Point the API at a running backend with `VITE_API_URL` (defaults to
+`http://localhost:3000/api`):
 
-```js
-// eslint.config.js
-import reactDom from "eslint-plugin-react-dom";
-import reactX from "eslint-plugin-react-x";
-
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+VITE_API_URL=http://localhost:3000/api npm run dev
 ```
+
+## Scripts
+
+```bash
+npm run dev         # dev server
+npm run build       # tsc -b && vite build
+npm run lint        # eslint (must pass)
+npm run typecheck   # tsc --noEmit
+npm run preview     # preview the production build
+```
+
+## Production / deployment
+
+- `Dockerfile` builds the SPA and serves it with nginx, built with
+  `VITE_API_URL=/api` so the browser calls the same origin.
+- `nginx/default.conf` adds CSP, HSTS, `X-Content-Type-Options`,
+  `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, proxies `/api/` to
+  the backend, and derives the real client IP from `CF-Connecting-IP`.

@@ -1,12 +1,9 @@
-/* ================================================
-   PROFILE PAGE - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .profile-page {
   padding: var(--space-xl) 0;
 }
 
-/* Header */
 .profile-header {
   display: flex;
   align-items: flex-start;
@@ -101,7 +98,6 @@
   flex-shrink: 0;
 }
 
-/* Content */
 .profile-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -125,7 +121,6 @@
   border-bottom: 2px dashed var(--coffee-light);
 }
 
-/* Details */
 .profile-details {
   grid-column: 1 / -1;
 }
@@ -159,7 +154,6 @@
   color: var(--coffee);
 }
 
-/* Edit Form */
 .edit-form {
   display: flex;
   flex-direction: column;
@@ -190,7 +184,6 @@
   box-shadow: 0 0 0 3px rgba(67, 198, 195, 0.2);
 }
 
-/* Stats */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -234,7 +227,6 @@
   margin-top: var(--space-xs);
 }
 
-/* History */
 .history-list {
   display: flex;
   flex-direction: column;
@@ -281,7 +273,6 @@
   color: var(--tomato);
 }
 
-/* Loading States */
 .loading-state.small {
   padding: var(--space-lg);
 }
@@ -298,7 +289,6 @@
   padding: var(--space-lg);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .profile-header {
     flex-direction: column;

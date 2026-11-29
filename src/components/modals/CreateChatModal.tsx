@@ -38,7 +38,6 @@ export function CreateChatModal({
     try {
       setLoading(true);
       const data = await usersApi.getAll();
-      // Filter out current user
       setUsers(data.filter((u) => u.id !== currentUser?.id));
       setFilteredUsers(data.filter((u) => u.id !== currentUser?.id));
     } catch (error) {
@@ -63,7 +62,7 @@ export function CreateChatModal({
             u.firstName.toLowerCase().includes(query) ||
             u.lastName.toLowerCase().includes(query) ||
             u.nickname?.toLowerCase().includes(query) ||
-            u.email.toLowerCase().includes(query),
+            u.email?.toLowerCase().includes(query),
         ),
       );
     } else {

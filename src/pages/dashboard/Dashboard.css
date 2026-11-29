@@ -1,12 +1,9 @@
-/* ================================================
-   DASHBOARD - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .dashboard-page {
   min-height: 100vh;
 }
 
-/* Hero Section */
 .dashboard-hero {
   position: relative;
   padding: var(--space-3xl) var(--space-lg);
@@ -179,7 +176,6 @@
   letter-spacing: 0.1em;
 }
 
-/* Dashboard Sections */
 .dashboard-section {
   padding: var(--space-3xl) var(--space-lg);
 }
@@ -201,7 +197,6 @@
   color: var(--robin-egg-blue);
 }
 
-/* Actions Grid */
 .actions-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -306,14 +301,12 @@
   transform: translateX(0);
 }
 
-/* Dashboard Grid */
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-xl);
 }
 
-/* Dashboard Cards */
 .dashboard-card {
   background: white;
   border: 3px solid var(--coffee);
@@ -365,7 +358,6 @@
   padding: var(--space-lg);
 }
 
-/* Posts List */
 .posts-list {
   display: flex;
   flex-direction: column;
@@ -424,7 +416,6 @@
   color: var(--slate);
 }
 
-/* Events List */
 .events-list {
   display: flex;
   flex-direction: column;
@@ -491,7 +482,6 @@
   margin-bottom: var(--space-sm);
 }
 
-/* Leaderboard */
 .leaderboard-list {
   display: flex;
   flex-direction: column;
@@ -587,7 +577,6 @@
   color: var(--saffron-dark);
 }
 
-/* Empty States */
 .empty-state {
   text-align: center;
   padding: var(--space-xl);
@@ -604,7 +593,6 @@
   margin-bottom: var(--space-lg);
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
   .hero-container {
     grid-template-columns: 1fr;

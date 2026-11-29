@@ -1,12 +1,9 @@
-/* ================================================
-   EVENTS PAGE - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .events-page {
   padding: var(--space-xl) 0;
 }
 
-/* Header */
 .events-header {
   margin-bottom: var(--space-xl);
 }
@@ -18,7 +15,6 @@
   gap: var(--space-lg);
 }
 
-/* Filters */
 .events-filters {
   display: flex;
   flex-wrap: wrap;
@@ -87,14 +83,12 @@
   color: var(--coffee);
 }
 
-/* Events Grid */
 .events-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: var(--space-lg);
 }
 
-/* Event Card */
 .event-card {
   display: flex;
   background: white;
@@ -179,7 +173,6 @@
   color: var(--slate);
 }
 
-/* Empty State */
 .events-content .empty-state {
   background: white;
   border: 3px solid var(--coffee);
@@ -187,7 +180,6 @@
   box-shadow: var(--shadow-md);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .events-header .header-content {
     flex-direction: column;
@@ -202,7 +194,10 @@
   .scope-filters {
     overflow-x: auto;
     flex-wrap: nowrap;
+    max-width: 100%;
+    width: 100%;
     padding-bottom: var(--space-sm);
+    -webkit-overflow-scrolling: touch;
   }
 
   .filter-btn {
@@ -233,10 +228,6 @@
     font-size: 1.5rem;
   }
 }
-
-/* ================================================
-   EVENT DETAIL PAGE
-   ================================================ */
 
 .event-detail {
   background: white;
@@ -288,7 +279,6 @@
   gap: var(--space-sm);
 }
 
-/* Event Info Grid */
 .event-info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -336,7 +326,6 @@
   font-weight: 500;
 }
 
-/* Event Description */
 .event-description {
   margin-bottom: var(--space-xl);
 }
@@ -355,7 +344,6 @@
   white-space: pre-wrap;
 }
 
-/* Organizer */
 .event-organizer {
   padding: var(--space-lg);
   background: var(--floral-white);
@@ -383,7 +371,6 @@
   color: var(--coffee);
 }
 
-/* RSVP */
 .event-rsvp {
   text-align: center;
   padding: var(--space-xl);
@@ -411,7 +398,6 @@
   font-weight: 500;
 }
 
-/* Attendees Section */
 .attendees-section {
   background: white;
   border: 4px solid var(--coffee);
@@ -462,7 +448,6 @@
   color: var(--coffee);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .event-detail-header {
     flex-direction: column;

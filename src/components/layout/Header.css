@@ -1,6 +1,4 @@
-/* ================================================
-   HEADER - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .header {
   position: sticky;
@@ -22,7 +20,6 @@
   gap: var(--space-xl);
 }
 
-/* Logo */
 .header-logo {
   display: flex;
   align-items: center;
@@ -50,7 +47,6 @@
   line-height: 1;
 }
 
-/* Navigation */
 .header-nav {
   display: flex;
   align-items: center;
@@ -102,7 +98,6 @@
   width: 80%;
 }
 
-/* Auth Section */
 .header-auth {
   display: flex;
   align-items: center;
@@ -203,7 +198,6 @@
   color: white;
 }
 
-/* Icon Buttons */
 .icon-btn {
   position: relative;
   display: flex;
@@ -226,7 +220,6 @@
   color: white;
 }
 
-/* Theme Toggle */
 .theme-toggle {
   border-color: var(--saffron);
   color: var(--saffron-dark);
@@ -281,7 +274,6 @@
   color: white;
 }
 
-/* Mobile Menu Toggle */
 .mobile-menu-toggle {
   display: none;
   align-items: center;
@@ -301,7 +293,6 @@
   color: white;
 }
 
-/* Mobile Navigation */
 .mobile-nav {
   display: none;
   flex-direction: column;
@@ -359,7 +350,6 @@
   border-top: 2px solid var(--floral-white-dark);
 }
 
-/* Dropdown Menu */
 .nav-dropdown {
   position: relative;
 }
@@ -444,7 +434,6 @@
   color: var(--robin-egg-blue);
 }
 
-/* Mobile Navigation Section */
 .mobile-nav-section {
   margin-top: var(--space-md);
   padding-top: var(--space-md);
@@ -461,7 +450,6 @@
   letter-spacing: 0.1em;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .desktop-nav {
     display: none;

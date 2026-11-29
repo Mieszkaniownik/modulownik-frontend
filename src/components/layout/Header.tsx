@@ -1,28 +1,22 @@
 import {
-  AlertTriangle,
   Bell,
-  Briefcase,
   Calendar,
-  ChevronDown,
   Home,
   LogOut,
-  Megaphone,
   Menu,
   MessageCircle,
   MessageSquare,
   Moon,
   Settings,
+  Shield,
   ShoppingBag,
-  Star,
   Sun,
   Trophy,
   User,
   Users,
-  UsersRound,
-  UtensilsCrossed,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { notificationsApi } from "../../api";
@@ -34,9 +28,7 @@ export function Header() {
   const { theme, toggleTheme } = useThemeStore();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [communityDropdownOpen, setCommunityDropdownOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
-  const communityDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const fetchUnreadCount = async () => {
@@ -50,7 +42,6 @@ export function Header() {
 
     if (isAuthenticated) {
       void fetchUnreadCount();
-      // Poll for new notifications every 30 seconds
       const interval = setInterval(() => {
         void fetchUnreadCount();
       }, 30_000);
@@ -60,22 +51,6 @@ export function Header() {
     }
   }, [isAuthenticated]);
 
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        communityDropdownRef.current &&
-        !communityDropdownRef.current.contains(event.target as Node)
-      ) {
-        setCommunityDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
-
   const navItems = [
     { path: "/", label: "Home", icon: Home },
     { path: "/posts", label: "Feed", icon: MessageSquare },
@@ -84,15 +59,9 @@ export function Header() {
     { path: "/marketplace", label: "Catalogue", icon: ShoppingBag },
     { path: "/module-space", label: "Module", icon: Users },
     { path: "/leaderboard", label: "Rankings", icon: Trophy },
-  ];
-
-  const communityItems = [
-    { path: "/services", label: "Services", icon: Briefcase },
-    { path: "/food-sharing", label: "Food Sharing", icon: UtensilsCrossed },
-    { path: "/issues", label: "Report Issues", icon: AlertTriangle },
-    { path: "/reviews", label: "Reviews", icon: Star },
-    { path: "/groups", label: "Groups", icon: UsersRound },
-    { path: "/alerts", label: "Local Alerts", icon: Megaphone },
+    ...(user?.isAdmin
+      ? [{ path: "/admin", label: "Moderation", icon: Shield }]
+      : []),
   ];
 
   const isActive = (path: string) => {
@@ -102,18 +71,16 @@ export function Header() {
     return location.pathname.startsWith(path);
   };
 
-  const isCommunityActive = () => {
-    return communityItems.some((item) =>
-      location.pathname.startsWith(item.path),
-    );
-  };
-
   return (
     <header className="header">
       <div className="header-container">
         {/* Logo */}
         <Link to="/" className="header-logo">
-          <img src="/logo.png" alt="Modułownik" className="logo-image" />
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt="Modułownik"
+            className="logo-image"
+          />
           <div className="logo-text">
             <span className="logo-main">MODUŁOWNIK</span>
           </div>
@@ -130,48 +97,6 @@ export function Header() {
               <span>{item.label}</span>
             </Link>
           ))}
-
-          {/* Community Dropdown */}
-          <div
-            className={`nav-dropdown ${isCommunityActive() ? "active" : ""}`}
-            ref={communityDropdownRef}
-          >
-            <button
-              className={`nav-link dropdown-trigger ${
-                isCommunityActive() ? "active" : ""
-              }`}
-              onClick={() => {
-                setCommunityDropdownOpen(!communityDropdownOpen);
-              }}
-            >
-              <span>Community</span>
-              <ChevronDown
-                size={14}
-                className={`dropdown-chevron ${
-                  communityDropdownOpen ? "open" : ""
-                }`}
-              />
-            </button>
-            {communityDropdownOpen ? (
-              <div className="dropdown-menu">
-                {communityItems.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`dropdown-item ${
-                      isActive(item.path) ? "active" : ""
-                    }`}
-                    onClick={() => {
-                      setCommunityDropdownOpen(false);
-                    }}
-                  >
-                    <item.icon size={16} />
-                    <span>{item.label}</span>
-                  </Link>
-                ))}
-              </div>
-            ) : null}
-          </div>
         </nav>
 
         {/* Auth Section */}
@@ -264,26 +189,6 @@ export function Header() {
             <span>{item.label}</span>
           </Link>
         ))}
-
-        {/* Community Section in Mobile */}
-        <div className="mobile-nav-section">
-          <span className="mobile-nav-section-title">Community</span>
-          {communityItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`mobile-nav-link ${
-                isActive(item.path) ? "active" : ""
-              }`}
-              onClick={() => {
-                setMobileMenuOpen(false);
-              }}
-            >
-              <item.icon className="nav-icon" />
-              <span>{item.label}</span>
-            </Link>
-          ))}
-        </div>
 
         {isAuthenticated ? (
           <>

@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   Clock,
   Edit,
+  Flag,
   Heart,
   MapPin,
   MessageSquare,
@@ -13,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import { postsApi } from "../../api";
+import { postsApi, reportsApi } from "../../api";
 import { EditPostModal } from "../../components/modals";
 import { useAuthStore } from "../../stores";
 import type { Comment, Post } from "../../types";
@@ -30,11 +31,19 @@ export function PostDetailPage() {
   const [hasReacted, setHasReacted] = useState(false);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
+  const [showReport, setShowReport] = useState(false);
+  const [reportReason, setReportReason] = useState("INAPPROPRIATE");
+  const [reportDescription, setReportDescription] = useState("");
+  const [reportStatus, setReportStatus] = useState<"idle" | "sent" | "error">(
+    "idle",
+  );
+  const [reportedComments, setReportedComments] = useState<Set<string>>(
+    new Set(),
+  );
   const emojiPickerRef = useRef<HTMLDivElement>(null);
 
   const EMOJI_OPTIONS = ["❤️", "👍", "👏", "🔥", "😂", "😢", "🎉", "💡"];
 
-  // Close emoji picker on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -58,7 +67,6 @@ export function PostDetailPage() {
       try {
         const data = await postsApi.getById(id);
         setPost(data);
-        // Check if current user has reacted
         if (user && data.reactions) {
           setHasReacted(
             data.reactions.some(
@@ -98,7 +106,6 @@ export function PostDetailPage() {
     try {
       await postsApi.createComment(id, commentText.trim());
       setCommentText("");
-      // Refresh post to get new comments
       const data = await postsApi.getById(id);
       setPost(data);
     } catch (error) {
@@ -115,10 +122,8 @@ export function PostDetailPage() {
     try {
       await postsApi.toggleReaction(id, emoji);
       setShowEmojiPicker(false);
-      // Refresh post to get updated reaction count
       const data = await postsApi.getById(id);
       setPost(data);
-      // Check if user now has a reaction
       if (user && data.reactions) {
         setHasReacted(
           data.reactions.some((r: { userId: string }) => r.userId === user.id),
@@ -158,6 +163,31 @@ export function PostDetailPage() {
       void navigate("/posts");
     } catch (error) {
       console.error("Failed to delete post:", error);
+    }
+  };
+
+  const handleSubmitReport = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!id) {
+      return;
+    }
+    try {
+      await reportsApi.create({
+        reason: reportReason,
+        description: reportDescription || undefined,
+        postId: id,
+      });
+      setReportStatus("sent");
+    } catch {
+      setReportStatus("error");
+    }
+  };
+
+  const handleReportComment = async (commentId: string) => {
+    try {
+      await reportsApi.create({ reason: "INAPPROPRIATE", commentId });
+      setReportedComments((previous) => new Set(previous).add(commentId));
+    } catch {
     }
   };
 
@@ -222,26 +252,41 @@ export function PostDetailPage() {
                 {formatDate(post.createdAt)}
               </span>
             </div>
-            {canDelete ? (
+            {canDelete || isAuthenticated ? (
               <div className="post-actions">
-                {isOwner ? (
+                {canDelete ? (
+                  <>
+                    {isOwner ? (
+                      <button
+                        className="btn btn-outline btn-sm"
+                        title="Edit"
+                        onClick={() => {
+                          setShowEditModal(true);
+                        }}
+                      >
+                        <Edit size={16} />
+                      </button>
+                    ) : null}
+                    <button
+                      className="btn btn-danger btn-sm"
+                      onClick={handleDeletePost}
+                      title="Delete"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </>
+                ) : (
                   <button
                     className="btn btn-outline btn-sm"
-                    title="Edit"
+                    title="Report this post"
                     onClick={() => {
-                      setShowEditModal(true);
+                      setShowReport(true);
+                      setReportStatus("idle");
                     }}
                   >
-                    <Edit size={16} />
+                    <Flag size={16} />
                   </button>
-                ) : null}
-                <button
-                  className="btn btn-danger btn-sm"
-                  onClick={handleDeletePost}
-                  title="Delete"
-                >
-                  <Trash2 size={16} />
-                </button>
+                )}
               </div>
             ) : null}
           </header>
@@ -404,7 +449,17 @@ export function PostDetailPage() {
                         >
                           <Trash2 size={14} />
                         </button>
-                      ) : null}
+                      ) : reportedComments.has(comment.id) ? (
+                        <span className="comment-reported">Reported</span>
+                      ) : (
+                        <button
+                          className="delete-comment-btn"
+                          onClick={() => void handleReportComment(comment.id)}
+                          title="Report comment"
+                        >
+                          <Flag size={14} />
+                        </button>
+                      )}
                     </div>
                   </div>
                   <p className="comment-content">{comment.content}</p>
@@ -433,6 +488,81 @@ export function PostDetailPage() {
           }
         }}
       />
+
+      {/* Report Modal */}
+      {showReport ? (
+        <div
+          className="modal-overlay"
+          onClick={() => {
+            setShowReport(false);
+          }}
+        >
+          <div
+            className="modal-content"
+            onClick={(e) => {
+              e.stopPropagation();
+            }}
+          >
+            <h3>Report this post</h3>
+            {reportStatus === "sent" ? (
+              <p className="report-success">
+                Thanks — your report was sent to the moderators.
+              </p>
+            ) : (
+              <form onSubmit={(e) => void handleSubmitReport(e)}>
+                <label className="form-label" htmlFor="report-reason">
+                  Reason
+                </label>
+                <select
+                  id="report-reason"
+                  className="form-input"
+                  value={reportReason}
+                  onChange={(e) => {
+                    setReportReason(e.target.value);
+                  }}
+                >
+                  <option value="SPAM">Spam</option>
+                  <option value="INAPPROPRIATE">Inappropriate content</option>
+                  <option value="HARASSMENT">Harassment</option>
+                  <option value="FALSE_INFO">False information</option>
+                  <option value="OTHER">Other</option>
+                </select>
+                <label className="form-label" htmlFor="report-desc">
+                  Details (optional)
+                </label>
+                <textarea
+                  id="report-desc"
+                  className="form-input"
+                  rows={3}
+                  value={reportDescription}
+                  onChange={(e) => {
+                    setReportDescription(e.target.value);
+                  }}
+                />
+                {reportStatus === "error" ? (
+                  <p className="report-success error">
+                    Could not send the report. Please try again.
+                  </p>
+                ) : null}
+                <div className="modal-actions">
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => {
+                      setShowReport(false);
+                    }}
+                  >
+                    Cancel
+                  </button>
+                  <button type="submit" className="btn btn-primary">
+                    Send report
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

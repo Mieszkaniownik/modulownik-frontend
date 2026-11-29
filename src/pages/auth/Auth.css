@@ -1,6 +1,4 @@
-/* ================================================
-   AUTH PAGES - RETRO ATOMIC AGE STYLE
-   ================================================ */
+
 
 .auth-page {
   min-height: 100vh;
@@ -16,7 +14,6 @@
   min-height: 100vh;
 }
 
-/* Left Side - Visual */
 .auth-visual {
   position: relative;
   background: linear-gradient(
@@ -47,6 +44,10 @@
   animation: float 6s ease-in-out infinite;
 }
 
+.auth-logo-static {
+  animation: none;
+}
+
 @keyframes float {
   0%,
   100% {
@@ -71,7 +72,6 @@
   margin: 0 auto;
 }
 
-/* Decorative Circles */
 .decorative-circles {
   position: absolute;
   top: 0;
@@ -112,7 +112,6 @@
   transform: translate(-50%, -50%);
 }
 
-/* Right Side - Form */
 .auth-form-container {
   display: flex;
   align-items: center;
@@ -143,7 +142,6 @@
   margin: 0;
 }
 
-/* Error Message */
 .auth-error {
   display: flex;
   align-items: center;
@@ -156,7 +154,6 @@
   margin-bottom: var(--space-lg);
 }
 
-/* Form */
 .auth-form {
   display: flex;
   flex-direction: column;
@@ -206,7 +203,6 @@
   opacity: 0.6;
 }
 
-/* Password Input */
 .password-input-wrapper {
   position: relative;
 }
@@ -232,7 +228,6 @@
   color: var(--robin-egg-blue);
 }
 
-/* Submit Button */
 .btn-full {
   width: 100%;
 }
@@ -243,7 +238,6 @@
   gap: var(--space-sm);
 }
 
-/* Footer */
 .auth-footer {
   text-align: center;
   margin-top: var(--space-xl);
@@ -267,7 +261,6 @@
   text-decoration: underline;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .auth-container {
     grid-template-columns: 1fr;

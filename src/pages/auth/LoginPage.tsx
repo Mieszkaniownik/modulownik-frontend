@@ -21,8 +21,10 @@ export function LoginPage() {
     try {
       await login(formData.email, formData.password);
       void navigate("/");
-    } catch {
-      setError("Invalid email or password");
+    } catch (error_) {
+      const data = (error_ as { response?: { data?: { message?: string } } })
+        .response?.data;
+      setError(data?.message ?? "Invalid email or password");
     }
   };
 
@@ -32,7 +34,11 @@ export function LoginPage() {
         {/* Left Side - Decorative */}
         <div className="auth-visual">
           <div className="visual-content">
-            <img src="/logo.png" alt="Modułownik" className="auth-logo" />
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="Modułownik"
+              className="auth-logo auth-logo-static"
+            />
             <h2>Welcome Back!</h2>
             <p>Sign in to continue your journey with the community.</p>
             <div className="decorative-circles">
@@ -117,6 +123,9 @@ export function LoginPage() {
               <p>
                 Don&apos;t have an account?{" "}
                 <Link to="/register">Create one</Link>
+              </p>
+              <p>
+                <Link to="/forgot-password">Forgot password?</Link>
               </p>
             </div>
           </div>

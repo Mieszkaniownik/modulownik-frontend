@@ -49,7 +49,6 @@ export const useThemeStore = create<ThemeState>()(
     {
       name: "modulownik-theme",
       onRehydrateStorage: () => (state) => {
-        // Apply theme on page load
         if (state) {
           applyTheme(state.theme);
         }
@@ -58,7 +57,6 @@ export const useThemeStore = create<ThemeState>()(
   ),
 );
 
-// Listen for system theme changes
 if (typeof window !== "undefined") {
   window
     .matchMedia("(prefers-color-scheme: dark)")

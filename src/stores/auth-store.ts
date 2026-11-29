@@ -11,6 +11,11 @@ interface AuthState {
   isAuthenticated: boolean;
 
   login: (email: string, password: string) => Promise<void>;
+  loginWithTokens: (tokens: {
+    token: string;
+    refreshToken: string;
+  }) => Promise<void>;
+  initialize: () => Promise<void>;
   register: (data: {
     email: string;
     password: string;
@@ -23,25 +28,48 @@ interface AuthState {
   setUser: (user: User | null) => void;
 }
 
+function persistTokens(token: string, refreshToken: string): void {
+  localStorage.setItem("access_token", token);
+  localStorage.setItem("refresh_token", refreshToken);
+}
+
+function clearTokens(): void {
+  localStorage.removeItem("access_token");
+  localStorage.removeItem("refresh_token");
+}
+
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
       token: null,
-      isLoading: false,
+      isLoading: true,
       isAuthenticated: false,
+
+      initialize: async () => {
+        const token = get().token ?? localStorage.getItem("access_token");
+        if (!token) {
+          set({ isLoading: false });
+          return;
+        }
+        set({ token, isLoading: true });
+        try {
+          await get().fetchUser();
+        } finally {
+          set({ isLoading: false });
+        }
+      },
 
       login: async (email: string, password: string) => {
         set({ isLoading: true });
         try {
           const response = await authApi.login({ email, password });
-          localStorage.setItem("access_token", response.token);
+          persistTokens(response.token, response.refreshToken);
           set({
             token: response.token,
             isAuthenticated: true,
             isLoading: false,
           });
-          // Fetch user details
           await get().fetchUser();
         } catch (error) {
           set({ isLoading: false });
@@ -49,18 +77,17 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
+      loginWithTokens: async (tokens) => {
+        persistTokens(tokens.token, tokens.refreshToken);
+        set({ token: tokens.token, isAuthenticated: true });
+        await get().fetchUser();
+      },
+
       register: async (data) => {
         set({ isLoading: true });
         try {
-          const response = await authApi.register(data);
-          localStorage.setItem("access_token", response.token);
-          set({
-            token: response.token,
-            isAuthenticated: true,
-            isLoading: false,
-          });
-          // Fetch user details
-          await get().fetchUser();
+          await authApi.register(data);
+          set({ isLoading: false });
         } catch (error) {
           set({ isLoading: false });
           throw error;
@@ -68,7 +95,8 @@ export const useAuthStore = create<AuthState>()(
       },
 
       logout: () => {
-        localStorage.removeItem("access_token");
+        void authApi.logout();
+        clearTokens();
         set({
           user: null,
           token: null,
