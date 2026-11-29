@@ -443,8 +443,24 @@ export const locationsApi = {
     return response.data;
   },
 
-  assignMyRoom: async (roomId: string): Promise<User> => {
-    const response = await api.patch("/locations/my-room", { roomId });
+  joinRoomByInviteCode: async (inviteCode: string): Promise<User> => {
+    const response = await api.patch("/locations/my-room", { inviteCode });
+    return response.data;
+  },
+
+  getRoomInviteCode: async (
+    roomId: string,
+  ): Promise<{ id: string; number: string; inviteCode: string }> => {
+    const response = await api.get(`/locations/rooms/${roomId}/invite-code`);
+    return response.data;
+  },
+
+  regenerateRoomInviteCode: async (
+    roomId: string,
+  ): Promise<{ id: string; number: string; inviteCode: string }> => {
+    const response = await api.post(
+      `/locations/rooms/${roomId}/invite-code/regenerate`,
+    );
     return response.data;
   },
 
