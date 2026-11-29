@@ -180,7 +180,7 @@ export function LandingPage() {
         <nav>
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
-          <a href="mailto:kontakt@modulownik.local">Contact</a>
+          <a href="mailto:privacy@ksztabert.eu">Contact</a>
         </nav>
       </footer>
     </div>

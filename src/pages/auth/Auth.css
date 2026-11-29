@@ -238,6 +238,24 @@
   gap: var(--space-sm);
 }
 
+.auth-legal {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--slate);
+  margin: var(--space-md) 0 0;
+}
+
+.auth-legal a {
+  color: var(--robin-egg-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-legal a:hover {
+  color: var(--robin-egg-dark);
+  text-decoration: underline;
+}
+
 .auth-footer {
   text-align: center;
   margin-top: var(--space-xl);

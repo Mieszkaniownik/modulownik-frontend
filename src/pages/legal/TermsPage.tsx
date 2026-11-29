@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 import "./Legal.css";
 
-const CONTACT_EMAIL = "kontakt@modulownik.local";
+const CONTACT_EMAIL = "privacy@ksztabert.eu";
 
 export function TermsPage() {
   return (

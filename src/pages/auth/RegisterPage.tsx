@@ -202,6 +202,12 @@ export function RegisterPage() {
               </button>
             </form>
 
+            <p className="auth-legal">
+              By creating an account you accept the{" "}
+              <Link to="/terms">Terms</Link> and the{" "}
+              <Link to="/privacy">Privacy Policy</Link>.
+            </p>
+
             <div className="auth-footer">
               <p>
                 Already have an account? <Link to="/login">Sign in</Link>
