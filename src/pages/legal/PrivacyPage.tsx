@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 import "./Legal.css";
 
-const CONTACT_EMAIL = "kontakt@modulownik.local";
+const CONTACT_EMAIL = "privacy@ksztabert.eu";
 
 export function PrivacyPage() {
   return (
@@ -20,17 +20,17 @@ export function PrivacyPage() {
         <p>
           Modułownik is a community platform for student dormitories. This
           policy explains what personal data we process, why, and the choices
-          you have. It is a student project, not a commercial service.
+          you have.
         </p>
 
-        <h2>1. Who is the data controller</h2>
+        <h2>1. Who is responsible</h2>
         <p>
-          The data controller is the Modułownik project team. For any privacy
-          request you can reach us at{" "}
+          The controller of your personal data is the operator of this service.
+          For any privacy request, write to{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
 
-        <h2>2. What we collect</h2>
+        <h2>2. What we collect and why</h2>
         <ul>
           <li>
             <strong>Account data:</strong> email address (used for
@@ -40,62 +40,91 @@ export function PrivacyPage() {
           <li>
             <strong>Optional profile data:</strong> an avatar image, a short
             bio, your faculty and year of study. You choose whether to fill
-            these in.
+            these in and can remove them at any time.
           </li>
           <li>
             <strong>Location within the dorm:</strong> the campus, dorm, floor,
-            module and room you choose during onboarding. This is used to place
-            you in the right module and is visible to other members of that
-            module.
+            module and room you choose during onboarding. It places you in the
+            right module and is visible to other members of that module.
           </li>
           <li>
             <strong>Content you create:</strong> posts, comments, messages,
             listings, chores, expenses, invoices and uploaded images.
           </li>
           <li>
-            <strong>Technical data:</strong> authentication tokens and basic
-            request logs needed to keep the service secure.
+            <strong>Technical data:</strong> authentication tokens and server
+            and network logs (including IP addresses) used to keep the service
+            secure.
           </li>
         </ul>
 
-        <h2>3. Why we process it</h2>
+        <h2>3. Legal basis</h2>
         <p>
-          We process this data to provide the service: to authenticate you, to
-          show you your module&apos;s content, to let your flatmates split costs
-          and coordinate chores, and to keep the community safe. Our legal basis
-          is the performance of the service you signed up for and our legitimate
-          interest in keeping it secure.
+          We process your data to run your account and provide the service you
+          signed up for (GDPR art. 6(1)(b)), and to keep the service secure and
+          protect it from abuse (GDPR art. 6(1)(f), our legitimate interest).
         </p>
 
-        <h2>4. What is optional</h2>
-        <p>
-          Room-level location and invoice/expense data are sensitive in a dorm
-          context. The bio, faculty, year of study and avatar are optional
-          and can be left empty or removed at any time, and you can leave a module at any time. You can
-          also remove your room assignment from your profile.
-        </p>
-
-        <h2>5. How long we keep it</h2>
+        <h2>4. How long we keep it</h2>
         <ul>
           <li>Account data is kept until you delete your account.</li>
-          <li>
-            Email-verification and password-reset tokens expire automatically
-            (24 hours and 1 hour respectively) and are single-use.
-          </li>
           <li>
             Content you post and uploaded images are kept until you delete them
             or your account.
           </li>
+          <li>
+            Email-verification and password-reset tokens expire automatically
+            (24 hours and 1 hour) and are single-use. Used and expired tokens
+            are removed by a daily cleanup job.
+          </li>
+          <li>
+            Read notifications are deleted automatically after 90 days, and
+            orphaned uploaded files are cleaned up daily.
+          </li>
+          <li>
+            Network and access logs kept by our infrastructure providers are
+            retained only for a limited time.
+          </li>
         </ul>
+
+        <h2>5. Who receives your data</h2>
+        <p>
+          We do not sell your data and we use no advertising or analytics. We
+          use two processors:
+        </p>
+        <ul>
+          <li>
+            <strong>Resend</strong> delivers our emails (verification and
+            password reset), so it receives your email address and the message.
+          </li>
+          <li>
+            <strong>Cloudflare</strong> provides network, security and access
+            services, and its logs contain IP addresses.
+          </li>
+        </ul>
+        <p>
+          The pages also load fonts from Google Fonts, which means your browser
+          contacts Google and your IP address is visible to it.
+        </p>
 
         <h2>6. Your rights</h2>
         <p>
-          You have the right to access, correct, export and delete your data.
-          You can delete your account from your settings, which removes your
-          profile, content and uploaded files. To request an export or exercise
-          any other right, email{" "}
+          You have the right to access, rectify, erase, restrict the processing
+          of, object to the processing of, and port your data. In your settings
+          you can download an export of your data and delete your account;
+          deleting it removes your profile, content and uploaded files. For
+          anything else, email{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We aim to
           respond within 30 days.
+        </p>
+        <p>
+          You also have the right to lodge a complaint with the Polish
+          supervisory authority, the President of the Personal Data Protection
+          Office (Prezes UODO), ul. Stawki 2, 00-193 Warszawa,{" "}
+          <a href="https://uodo.gov.pl" target="_blank" rel="noreferrer">
+            uodo.gov.pl
+          </a>
+          .
         </p>
 
         <h2>7. Security</h2>
@@ -106,11 +135,12 @@ export function PrivacyPage() {
           password.
         </p>
 
-        <h2>8. Cookies and analytics</h2>
+        <h2>8. Cookies and local storage</h2>
         <p>
-          We use only essential storage: a session token kept in your
-          browser&apos;s local storage to keep you logged in. We do not use
-          third-party analytics or advertising cookies.
+          We use only what is strictly necessary: your session tokens are kept
+          in your browser&apos;s local storage to keep you logged in, and are
+          removed when you log out. We use no analytics or advertising
+          cookies, so no consent banner is needed.
         </p>
 
         <h2>9. Changes</h2>
