@@ -357,7 +357,7 @@ export function MarketItemDetailPage() {
                 {item.seller?.avatarUrl ? (
                   <img
                     src={item.seller.avatarUrl}
-                    alt={item.seller.firstName}
+                    alt={item.seller.nickname}
                   />
                 ) : (
                   <User size={24} />
@@ -365,8 +365,7 @@ export function MarketItemDetailPage() {
               </div>
               <div className="seller-details">
                 <span className="seller-name">
-                  {item.seller?.nickname ??
-                    `${item.seller?.firstName ?? ""} ${item.seller?.lastName ?? ""}`}
+                  {item.seller?.nickname}
                 </span>
                 {item.seller?.points !== undefined && (
                   <span className="seller-points">

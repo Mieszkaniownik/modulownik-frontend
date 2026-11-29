@@ -15,7 +15,7 @@ export function TermsPage() {
       </div>
       <main className="legal-content">
         <h1>Terms of Service</h1>
-        <p className="legal-updated">Last updated: 27 November 2026</p>
+        <p className="legal-updated">Last updated: 29 November 2026</p>
 
         <p>
           These terms govern your use of Modułownik, a community platform for

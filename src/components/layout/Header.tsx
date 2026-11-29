@@ -132,15 +132,14 @@ export function Header() {
               <Link to="/profile" className="user-profile">
                 <div className="user-avatar">
                   {user.avatarUrl ? (
-                    <img src={user.avatarUrl} alt={user.firstName} />
+                    <img src={user.avatarUrl} alt={user.nickname} />
                   ) : (
                     <span>
-                      {user.firstName[0]}
-                      {user.lastName[0]}
+                      {user.nickname[0].toUpperCase()}
                     </span>
                   )}
                 </div>
-                <span className="user-name">{user.firstName}</span>
+                <span className="user-name">{user.nickname}</span>
                 <span className="user-points">
                   <span className="points-icon">★</span>
                   {user.points}

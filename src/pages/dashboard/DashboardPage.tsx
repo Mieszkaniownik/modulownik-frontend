@@ -114,7 +114,7 @@ export function DashboardPage() {
               {isAuthenticated && user ? (
                 <>
                   Welcome back,
-                  <span className="highlight">{user.firstName}!</span>
+                  <span className="highlight">{user.nickname}!</span>
                 </>
               ) : (
                 <>
@@ -319,17 +319,15 @@ export function DashboardPage() {
                       <div className="user-info">
                         <div className="user-avatar">
                           {entry.avatarUrl ? (
-                            <img src={entry.avatarUrl} alt={entry.firstName} />
+                            <img src={entry.avatarUrl} alt={entry.nickname} />
                           ) : (
                             <span>
-                              {entry.firstName[0]}
-                              {entry.lastName[0]}
+                              {entry.nickname[0].toUpperCase()}
                             </span>
                           )}
                         </div>
                         <span className="user-name">
-                          {entry.nickname ||
-                            `${entry.firstName} ${entry.lastName[0]}.`}
+                          {entry.nickname}
                         </span>
                       </div>
                       <div className="user-points">

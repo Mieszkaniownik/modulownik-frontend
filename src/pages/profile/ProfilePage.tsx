@@ -13,8 +13,6 @@ export function ProfilePage() {
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
     nickname: "",
     bio: "",
     faculty: "",
@@ -24,8 +22,6 @@ export function ProfilePage() {
   useEffect(() => {
     if (user) {
       setFormData({
-        firstName: user.firstName || "",
-        lastName: user.lastName || "",
         nickname: user.nickname || "",
         bio: user.bio || "",
         faculty: user.faculty || "",
@@ -61,8 +57,6 @@ export function ProfilePage() {
     try {
       setSaving(true);
       await usersApi.update(user.id, {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
         nickname: formData.nickname || undefined,
         bio: formData.bio || undefined,
         faculty: formData.faculty || undefined,
@@ -120,21 +114,15 @@ export function ProfilePage() {
         <header className="profile-header">
           <div className="profile-avatar">
             {user.avatarUrl ? (
-              <img src={user.avatarUrl} alt={user.firstName} />
+              <img src={user.avatarUrl} alt={user.nickname} />
             ) : (
               <span className="avatar-placeholder">
-                {user.firstName[0]}
-                {user.lastName[0]}
+                {user.nickname[0].toUpperCase()}
               </span>
             )}
           </div>
           <div className="profile-info">
-            <h1 className="profile-name">
-              {user.firstName} {user.lastName}
-            </h1>
-            {user.nickname ? (
-              <span className="profile-nickname">@{user.nickname}</span>
-            ) : null}
+            <h1 className="profile-name">{user.nickname}</h1>
             <div className="profile-badges">
               {user.isAdmin ? (
                 <span className="badge badge-admin">Admin</span>
@@ -167,38 +155,16 @@ export function ProfilePage() {
                   void handleSave();
                 }}
               >
-                <div className="form-row">
-                  <div className="form-group">
-                    <label className="form-label">First Name</label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      value={formData.firstName}
-                      onChange={(e) => {
-                        setFormData({ ...formData, firstName: e.target.value });
-                      }}
-                      required
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Last Name</label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      value={formData.lastName}
-                      onChange={(e) => {
-                        setFormData({ ...formData, lastName: e.target.value });
-                      }}
-                      required
-                    />
-                  </div>
-                </div>
                 <div className="form-group">
                   <label className="form-label">Nickname</label>
                   <input
                     type="text"
                     className="form-input"
                     value={formData.nickname}
+                    required
+                    minLength={3}
+                    maxLength={32}
+                    pattern="[\p{L}\p{N}_.\-]+"
                     onChange={(e) => {
                       setFormData({ ...formData, nickname: e.target.value });
                     }}
@@ -261,12 +227,6 @@ export function ProfilePage() {
                   <span className="detail-label">Email</span>
                   <span className="detail-value">{user.email}</span>
                 </div>
-                {user.studentId ? (
-                  <div className="detail-item">
-                    <span className="detail-label">Student ID</span>
-                    <span className="detail-value">{user.studentId}</span>
-                  </div>
-                ) : null}
                 {user.faculty ? (
                   <div className="detail-item">
                     <span className="detail-label">Faculty</span>

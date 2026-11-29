@@ -373,7 +373,7 @@ export function ModuleSpacePage() {
                   }`}
                 >
                   <span className="order">{rotation.order + 1}</span>
-                  {rotation.user?.nickname || rotation.user?.firstName}
+                  {rotation.user?.nickname}
                   {rotation.isCurrentTurn ? " 👈" : null}
                 </div>
               ))}

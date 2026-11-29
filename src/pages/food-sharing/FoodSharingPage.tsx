@@ -487,7 +487,7 @@ function FoodDetailModal({
               <div>
                 <strong>Shared by</strong>
                 <p style={{ margin: 0 }}>
-                  {food.donor.nickname || food.donor.firstName}
+                  {food.donor.nickname}
                 </p>
               </div>
             </div>

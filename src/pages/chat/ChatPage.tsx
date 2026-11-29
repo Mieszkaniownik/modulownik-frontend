@@ -197,7 +197,7 @@ export function ChatPage() {
                         >
                           {message.senderId !== user?.id && (
                             <span className="message-sender">
-                              {message.sender?.firstName || "User"}
+                              {message.sender?.nickname ?? "User"}
                             </span>
                           )}
                           <div className="message-bubble">

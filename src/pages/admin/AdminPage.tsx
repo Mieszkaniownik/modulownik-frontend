@@ -188,7 +188,7 @@ export function AdminPage() {
                 <div key={user.id} className="admin-row">
                   <div className="admin-row-main">
                     <span className="admin-row-title">
-                      {user.firstName} {user.lastName}
+                      {user.nickname}
                       {user.isAdmin ? (
                         <span className="admin-badge">admin</span>
                       ) : null}

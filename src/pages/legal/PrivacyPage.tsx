@@ -15,7 +15,7 @@ export function PrivacyPage() {
       </div>
       <main className="legal-content">
         <h1>Privacy Policy</h1>
-        <p className="legal-updated">Last updated: 27 November 2026</p>
+        <p className="legal-updated">Last updated: 29 November 2026</p>
 
         <p>
           Modułownik is a community platform for student dormitories. This
@@ -33,8 +33,14 @@ export function PrivacyPage() {
         <h2>2. What we collect</h2>
         <ul>
           <li>
-            <strong>Account data:</strong> email address, first and last name,
-            and optionally a nickname, student ID, faculty and year of study.
+            <strong>Account data:</strong> email address (used for
+            verification and password reset), a unique nickname (the only name
+            shown to other members) and a hash of your password.
+          </li>
+          <li>
+            <strong>Optional profile data:</strong> an avatar image, a short
+            bio, your faculty and year of study. You choose whether to fill
+            these in.
           </li>
           <li>
             <strong>Location within the dorm:</strong> the campus, dorm, floor,
@@ -64,8 +70,8 @@ export function PrivacyPage() {
         <h2>4. What is optional</h2>
         <p>
           Room-level location and invoice/expense data are sensitive in a dorm
-          context. You may leave optional profile fields (student ID, faculty,
-          year of study) empty, and you can leave a module at any time. You can
+          context. The bio, faculty, year of study and avatar are optional
+          and can be left empty or removed at any time, and you can leave a module at any time. You can
           also remove your room assignment from your profile.
         </p>
 

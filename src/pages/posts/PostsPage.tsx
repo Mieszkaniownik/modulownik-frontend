@@ -246,7 +246,7 @@ export function PostsPage() {
                           {post.author?.avatarUrl ? (
                             <img
                               src={post.author.avatarUrl}
-                              alt={post.author.firstName}
+                              alt={post.author.nickname}
                             />
                           ) : (
                             <User size={16} />
@@ -255,8 +255,7 @@ export function PostsPage() {
                         <span className="author-name">
                           {post.isAnonymous
                             ? "Anonymous"
-                            : (post.author?.nickname ??
-                              `${post.author?.firstName ?? ""} ${(post.author?.lastName ?? "")[0]}.`)}
+                            : post.author?.nickname}
                         </span>
                       </div>
                       <div className="post-stats">

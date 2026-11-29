@@ -12,8 +12,7 @@ export function RegisterPage() {
     email: "",
     password: "",
     confirmPassword: "",
-    firstName: "",
-    lastName: "",
+    nickname: "",
   });
   const [validationError, setValidationError] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -23,6 +22,13 @@ export function RegisterPage() {
     e.preventDefault();
     setValidationError("");
     setError(null);
+
+    if (!/^[\p{L}\p{N}_.-]{3,32}$/u.test(formData.nickname)) {
+      setValidationError(
+        "Nickname must be 3-32 characters: letters, digits, _ . or -",
+      );
+      return;
+    }
 
     if (formData.password !== formData.confirmPassword) {
       setValidationError("Passwords do not match");
@@ -38,8 +44,7 @@ export function RegisterPage() {
       await register({
         email: formData.email,
         password: formData.password,
-        firstName: formData.firstName,
-        lastName: formData.lastName,
+        nickname: formData.nickname,
       });
       setRegistered(true);
     } catch {
@@ -109,33 +114,20 @@ export function RegisterPage() {
             ) : null}
 
             <form onSubmit={handleSubmit} className="auth-form">
-              <div className="form-row">
-                <div className="form-group">
-                  <label className="form-label">First Name</label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    placeholder="John"
-                    value={formData.firstName}
-                    onChange={(e) => {
-                      setFormData({ ...formData, firstName: e.target.value });
-                    }}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label">Last Name</label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    placeholder="Doe"
-                    value={formData.lastName}
-                    onChange={(e) => {
-                      setFormData({ ...formData, lastName: e.target.value });
-                    }}
-                    required
-                  />
-                </div>
+              <div className="form-group">
+                <label className="form-label">Nickname</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="nickname"
+                  minLength={3}
+                  maxLength={32}
+                  value={formData.nickname}
+                  onChange={(e) => {
+                    setFormData({ ...formData, nickname: e.target.value });
+                  }}
+                  required
+                />
               </div>
 
               <div className="form-group">

@@ -317,11 +317,10 @@ export function PostDetailPage() {
               {post.isAnonymous ? (
                 <User size={24} />
               ) : post.author?.avatarUrl ? (
-                <img src={post.author.avatarUrl} alt={post.author.firstName} />
+                <img src={post.author.avatarUrl} alt={post.author.nickname} />
               ) : (
                 <span>
-                  {post.author?.firstName[0]}
-                  {post.author?.lastName[0]}
+                  {post.author?.nickname[0]?.toUpperCase()}
                 </span>
               )}
             </div>
@@ -329,8 +328,7 @@ export function PostDetailPage() {
               <span className="author-name">
                 {post.isAnonymous
                   ? "Anonymous"
-                  : (post.author?.nickname ??
-                    `${post.author?.firstName ?? ""} ${post.author?.lastName ?? ""}`)}
+                  : (post.author?.nickname)}
               </span>
               {!post.isAnonymous && post.author?.points !== undefined && (
                 <span className="author-points">
@@ -426,15 +424,14 @@ export function PostDetailPage() {
                         {comment.author?.avatarUrl ? (
                           <img
                             src={comment.author.avatarUrl}
-                            alt={comment.author.firstName}
+                            alt={comment.author.nickname}
                           />
                         ) : (
                           <User size={14} />
                         )}
                       </div>
                       <span className="author-name">
-                        {comment.author?.nickname ??
-                          `${comment.author?.firstName ?? ""} ${(comment.author?.lastName ?? "")[0]}.`}
+                        {comment.author?.nickname}
                       </span>
                     </div>
                     <div className="comment-meta">
