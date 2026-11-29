@@ -95,7 +95,7 @@ export function ReviewsPage() {
 
   const handleUpvoteWish = async (id: string) => {
     try {
-      await reviewsApi.upvoteWish(id);
+      await reviewsApi.toggleWishVote(id);
       void fetchWishes();
     } catch (error) {
       console.error("Failed to upvote wish:", error);

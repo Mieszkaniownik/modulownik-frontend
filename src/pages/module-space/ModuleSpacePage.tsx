@@ -94,9 +94,8 @@ export function ModuleSpacePage() {
       try {
         switch (activeTab) {
           case "chores": {
-            const [choresData, , messagesData] = await Promise.all([
+            const [choresData, messagesData] = await Promise.all([
               choresApi.getChores({ moduleId: selectedModuleId }),
-              choresApi.getMyHistory(selectedModuleId),
               choresApi.getModuleMessages(selectedModuleId),
             ]);
             setChores(choresData);
