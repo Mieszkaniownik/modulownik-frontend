@@ -1,4 +1,4 @@
-# Modułownik — frontend
+# Modułownik: frontend
 
 React + TypeScript + Vite single-page app for **Modułownik**, a community
 platform for student dormitories. Talks to the

@@ -234,3 +234,17 @@
     text-align: center;
   }
 }
+
+.footer-bottom {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.disclaimer {
+  flex-basis: 100%;
+  order: 3;
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: rgba(245, 244, 237, 0.7);
+  text-align: center;
+}

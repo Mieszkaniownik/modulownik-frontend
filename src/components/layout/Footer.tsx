@@ -21,8 +21,7 @@ export function Footer() {
               <span className="footer-logo-text">MODUŁOWNIK</span>
             </Link>
             <p className="footer-tagline">
-              Your retro-futuristic student community hub. Connect, share, and
-              thrive!
+              A community app for student dormitories.
             </p>
           </div>
 
@@ -64,6 +63,9 @@ export function Footer() {
         <div className="footer-bottom">
           <p className="copyright">
             © {currentYear} Modułownik. Made with ★ for students.
+          </p>
+          <p className="disclaimer">
+            Beta version. A student and hobby project with no uptime or continuity guarantees. Data may be deleted and features changed without notice.
           </p>
           <p className="credit">
             A{" "}

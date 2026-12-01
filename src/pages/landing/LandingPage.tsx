@@ -16,7 +16,7 @@ const screenshots = [
   {
     src: `${import.meta.env.BASE_URL}screenshots/module-space.png`,
     alt: "Module space with chores, shopping and shared finances",
-    label: "Your module — chores, shopping and money in one place",
+    label: "Your module: chores, shopping and money in one place",
   },
   {
     src: `${import.meta.env.BASE_URL}screenshots/marketplace.png`,
@@ -67,7 +67,7 @@ const steps = [
   {
     icon: <ShieldCheck size={20} />,
     title: "Join your module",
-    text: "Land straight into your floor's shared space — nothing else to set up.",
+    text: "You start in your floor's shared space. There is nothing else to set up.",
   },
 ];
 
@@ -100,7 +100,7 @@ export function LandingPage() {
             <h1>Your dorm, finally organized.</h1>
             <p>
               Modułownik brings chores, shared bills, a dorm marketplace and
-              events into one place — built around your floor, not another group
+              events into one place, built around your floor, not another group
               chat.
             </p>
             <div className="landing-cta-row">
