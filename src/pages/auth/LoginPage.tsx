@@ -40,7 +40,7 @@ export function LoginPage() {
               className="auth-logo auth-logo-static"
             />
             <h2>Welcome Back!</h2>
-            <p>Sign in to continue your journey with the community.</p>
+            <p>Sign in to continue.</p>
             <div className="decorative-circles">
               <div className="circle circle-1"></div>
               <div className="circle circle-2"></div>

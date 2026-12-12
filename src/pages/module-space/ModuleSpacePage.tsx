@@ -483,19 +483,19 @@ export function ModuleSpacePage() {
           >
             <div className="label">Your Balance</div>
             <div className="amount">
-              {myBalance ? formatCurrency(myBalance.balance) : "—"}
+              {myBalance ? formatCurrency(myBalance.balance) : "-"}
             </div>
           </div>
           <div className="balance-card">
             <div className="label">You Paid</div>
             <div className="amount">
-              {myBalance ? formatCurrency(myBalance.totalPaid) : "—"}
+              {myBalance ? formatCurrency(myBalance.totalPaid) : "-"}
             </div>
           </div>
           <div className="balance-card">
             <div className="label">You Owe</div>
             <div className="amount">
-              {myBalance ? formatCurrency(myBalance.totalOwed) : "—"}
+              {myBalance ? formatCurrency(myBalance.totalOwed) : "-"}
             </div>
           </div>
         </div>

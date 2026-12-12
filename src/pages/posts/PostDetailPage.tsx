@@ -503,7 +503,7 @@ export function PostDetailPage() {
             <h3>Report this post</h3>
             {reportStatus === "sent" ? (
               <p className="report-success">
-                Thanks — your report was sent to the moderators.
+                Thanks, your report was sent to the moderators.
               </p>
             ) : (
               <form onSubmit={(e) => void handleSubmitReport(e)}>
